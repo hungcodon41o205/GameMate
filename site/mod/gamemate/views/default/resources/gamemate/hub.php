@@ -64,11 +64,43 @@ if ($tab==='schedule') {
         echo elgg_view_form('gamemate/manage',[],['id'=>$item['id'],'seen'=>$item['seen'],'alert'=>$alert]);
     }
 } else {
-    $items=Hub::suggestions();
-    echo '<p>Ưu tiên đội hợp giờ chơi, vị trí và hạng của bạn. <a href="'.elgg_generate_url('gamemate:profile').'">Cập nhật hồ sơ</a></p>';
-    foreach ($items as [$post,$score,$reason]) {
-        echo '<p class="gm-status">'.$score.'/100 · '.($reason ?: 'Đủ điều kiện tham gia').'</p>'.elgg_view('gamemate/post',['post'=>$post]);
-    }
+    $games=GameMate\Profiles::games();
+    $game=get_input('game','');
+    if (!is_string($game) || !isset($games[$game])) $game='';
+    $full=get_input('full')==='1';
+    $items=Hub::suggestions($game,$full);
+    ?>
+    <section class="gm-match">
+      <header><div><strong>Ghép đội theo hồ sơ</strong>
+        <p>Giờ chơi 50 điểm · Vị trí 30 · Hạng so với chủ đội 20</p></div>
+        <a href="<?= elgg_generate_url('gamemate:profile') ?>">Cập nhật hồ sơ →</a>
+      </header>
+      <form method="get">
+        <select name="game" aria-label="Lọc theo trò chơi">
+          <option value="">Tất cả trò chơi</option>
+          <?php foreach ($games as $key=>$g): ?>
+          <option value="<?= $esc($key) ?>" <?= $key===$game?'selected':'' ?>><?= $esc($g['name']) ?></option>
+          <?php endforeach ?>
+        </select>
+        <label><input type="checkbox" name="full" value="1" <?= $full?'checked':'' ?>> Rảnh trọn trận</label>
+        <button class="nx-cta" type="submit">Lọc đội</button>
+        <a href="<?= elgg_generate_url('gamemate:hub',['tab'=>'suggestions']) ?>">Đặt lại</a>
+      </form>
+      <?php foreach ($items as [$post,$score,$parts]): ?>
+        <section class="gm-pick">
+          <div class="gm-fit">
+            <strong><?= $score ?>% phù hợp</strong>
+            <?php foreach ($parts as [$reason,$points,$limit]): ?>
+              <div><span><?= $esc($reason) ?></span><b><?= $points ?>/<?= $limit ?></b>
+                <progress aria-label="<?= $esc($reason) ?>" value="<?= $points ?>" max="<?= $limit ?>"></progress>
+              </div>
+            <?php endforeach ?>
+          </div>
+          <?= elgg_view('gamemate/post',['post'=>$post]) ?>
+        </section>
+      <?php endforeach ?>
+    </section>
+    <?php
 }
 if ($tab==='alerts' && !$items) {
     echo '<div class="gm-zero">'.elgg_view_icon('bell').'<strong>'.($new?'Bạn đã đọc hết thông báo':'Chưa có thông báo').'</strong><span>'.($topic?'Thử chọn loại hoạt động khác.':'Hoạt động mới sẽ xuất hiện ở đây.').'</span></div>';

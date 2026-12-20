@@ -121,3 +121,47 @@
  .elgg-page .nx-box,.elgg-page .social-grid>*{min-width:0}
  .elgg-page .nx-box :is(h2,h3),.elgg-page .gm-card a{overflow-wrap:anywhere}
 }
+
+/* Clan channels and match breakdown */
+@media(min-width:1024px){
+ .elgg-page .gm-clan .social-grid:has(>.gm-rail){
+   display:grid;grid-template-columns:clamp(186px,17vw,240px) minmax(0,1fr) clamp(234px,22vw,300px);
+   align-items:start;gap:14px
+ }
+ .elgg-page .gm-clan .gm-rail,.elgg-page .gm-clan #roster{
+   position:sticky;top:86px;max-height:calc(100dvh - 108px);overflow:auto;padding:14px;scrollbar-width:thin
+ }
+ .elgg-page .gm-clan .gm-rail>strong{display:block;text-transform:uppercase;font-size:12px;letter-spacing:1px;color:#adbed7;margin:4px 2px 14px}
+ .elgg-page .gm-clan .gm-rail input{width:100%;padding:10px 12px;background:#0c1220;color:#f3f7ff;border:1px solid #314059;border-radius:8px;font-size:14px}
+ .elgg-page .gm-rail .gm-channels{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:0;border:none;margin:12px 0 0;overflow:visible}
+ .elgg-page .gm-rail .gm-channels a{display:block;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:11px 10px;background:transparent;color:#becce4;border:1px solid transparent;border-radius:8px;font-size:14px}
+ .elgg-page .gm-rail .gm-channels a:hover{background:#202c42;color:white}
+ .elgg-page .gm-rail .gm-channels a.active{color:#7bf5ff;border-color:#225269;background:linear-gradient(110deg,#113449,#202943);box-shadow:inset 3px 0 #44e9f2}
+ .elgg-page .gm-rail .gm-channels a[hidden]{display:none}
+ .elgg-page .gm-clan .chat-room>h3{margin:0 0 12px;font-size:17px;color:#edf4ff;overflow-wrap:anywhere}
+ .elgg-page .gm-clan .chat-history{height:clamp(300px,46dvh,620px)}
+ .elgg-page .gm-clan .chat-room .gm-mobile-fold{overflow-wrap:anywhere}
+ .elgg-page .gm-clan .lib-links{flex-wrap:wrap;gap:6px}
+ .elgg-page .gm-clan #roster :is(form,.elgg-form-body){min-width:0;flex-wrap:wrap;gap:6px}
+ .elgg-page .gm-clan #roster :is(select,input){max-width:100%;min-width:0}
+ .elgg-page .gm-clan #roster .gm-player{overflow-wrap:anywhere}
+}
+.elgg-page .gm-match{max-width:1050px;margin:auto}
+.elgg-page .gm-match>header,.elgg-page .gm-match>form{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.elgg-page .gm-match>header{justify-content:space-between}
+.elgg-page .gm-match>header strong{color:#78edff;font-size:18px}
+.elgg-page .gm-match>header p{margin:5px 0;color:#bccbe2;font-size:14px}
+.elgg-page .gm-match>form{margin:16px 0 22px;font-size:14px}
+.elgg-page .gm-match>form select{width:auto;max-width:100%;padding:9px;background:#111b2e;color:#edf4ff;border:1px solid #354766;border-radius:8px}
+.elgg-page .gm-match>form label{display:flex;align-items:center;gap:7px;margin:0}
+.elgg-page .gm-match>form input{width:16px;height:16px;margin:0;accent-color:#46d9ed}
+.elgg-page .gm-pick{border:1px solid #334560;border-radius:14px;margin-bottom:20px;background:#141e32}
+.elgg-page .gm-match .gm-pick>.lfg-card{margin:0;border:0;border-radius:0 0 14px 14px;border-top:1px solid #334560}
+.gm-fit{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:center;gap:20px;padding:18px}
+.gm-fit strong{color:#77f6eb;font-size:19px}
+.gm-fit>div{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:13px;color:#d1dff6;align-items:end}
+.gm-fit b{color:#99b7dc}
+.gm-fit progress{grid-column:1/-1;width:100%;height:6px;border:none;background:#2b3954;accent-color:#51ded8;border-radius:5px;overflow:hidden}
+.gm-fit progress::-webkit-progress-bar{background:#2b3954}
+.gm-fit progress::-webkit-progress-value{background:linear-gradient(90deg,#705df6,#42e3ee)}
+@media(max-width:980px){.gm-fit{grid-template-columns:1fr;gap:10px;padding:14px}.elgg-page .gm-match>form select{width:100%}}

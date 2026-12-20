@@ -54,10 +54,37 @@ final class Hub {
         return $r['n'] ? '★ '.number_format($r['avg_score'],1).' / 5 · '.$r['n'].' đánh giá' : 'Chưa có đánh giá';
     }
 
-    public static function suggestions(): array {
+    // Daily availability repeats on both sides of midnight. All times use UTC+7.
+    public static function compatibility(string $from, string $to, string $kickoff, int $duration,
+        string $role, array $positions, array $ladder, string $rank, ?string $captain): array {
+        $minute = static fn(string $time) => (int) substr($time,0,2)*60 + (int) substr($time,3,2);
+        $a = $minute($from);
+        $b = $minute($to);
+        if ($b < $a) $b += 1440;
+        $start = $minute($kickoff);
+        $duration = max(1, $duration);
+        $overlap = 0;
+        for ($shift = -1440; $shift < $start + $duration; $shift += 1440) {
+            $overlap += max(0, min($start+$duration, $b+$shift) - max($start, $a+$shift));
+        }
+        $exact = in_array($role,$positions,true);
+        $flex = $role === 'Flex' || in_array('Flex',$positions,true);
+        $x = array_search($rank,$ladder,true);
+        $y = array_search($captain,$ladder,true);
+        $gap = $x === false || $y === false ? null : abs($x-$y);
+        return [
+            ["Trùng $overlap/$duration phút", (int)floor(50*$overlap/$duration), 50],
+            [$exact ? "Đúng vị trí $role" : ($flex ? 'Vị trí linh hoạt' : 'Khác vị trí'), $exact ? 30 : ($flex ? 20 : 0), 30],
+            [$gap === null ? 'Chưa rõ hạng chủ đội' : ($gap ? "Cách chủ đội $gap bậc" : 'Cùng hạng chủ đội'),
+                $gap === null ? 0 : max(0, 20-5*$gap), 20],
+        ];
+    }
+
+    public static function suggestions(string $onlyGame = '', bool $fullTime = false): array {
         $uid = elgg_get_logged_in_user_guid();
         $matches = [];
         foreach (Profiles::games() as $key=>$game) {
+            if ($onlyGame !== '' && $onlyGame !== $key) continue;
             $profile = Profiles::get($uid,$key);
             if (!$profile) continue;
             $filters = array_fill_keys(['role','date','from','until','mine'], '');
@@ -65,15 +92,15 @@ final class Hub {
             for ($offset=0; ; $offset+=Recruitment::PAGE_SIZE) {
                 $posts = Recruitment::search($filters,$offset);
                 foreach (array_slice($posts,0,Recruitment::PAGE_SIZE) as $p) {
-                    if ($p->mine() || Team::rows($p)) continue;
-                    $hour = $p->localTime()->format('H:i');
-                    $a = $profile->start_time;
-                    $b = $profile->end_time;
-                    $reasons = [];
-                    if ($a <= $b ? ($hour >= $a && $hour <= $b) : ($hour >= $a || $hour <= $b)) $reasons['Đúng giờ chơi']=50;
-                    if (in_array($profile->role_key,(array)$p->positions,true)) $reasons['Đúng vị trí']=30;
-                    if (Profiles::get($p->owner_guid,$key)?->rank_key === $profile->rank_key) $reasons['Cùng hạng chủ đội']=20;
-                    $matches[] = [$p,array_sum($reasons),implode(' · ',array_keys($reasons))];
+                    if ($p->mine() || !$p->active() || !Team::remaining($p)
+                        || (Team::rows($p)[0]['status'] ?? 'withdrawn') !== 'withdrawn') continue;
+                    $parts = self::compatibility(
+                        $profile->start_time, $profile->end_time, $p->localTime()->format('H:i'),
+                        (int) ($p->duration_minutes ?: 120), $profile->role_key, (array) $p->positions,
+                        $game['ranks'], $profile->rank_key, Profiles::get($p->owner_guid,$key)?->rank_key
+                    );
+                    if ($fullTime && $parts[0][1] !== 50) continue;
+                    $matches[] = [$p, array_sum(array_column($parts, 1)), $parts];
                 }
                 if (count($posts)<=Recruitment::PAGE_SIZE) break;
             }
