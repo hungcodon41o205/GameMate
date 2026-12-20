@@ -487,8 +487,25 @@ body {background:radial-gradient(ellipse at 10% 0,#101927 0,transparent 46%),#0a
  .elgg-page .social-chat.gm-open-room{display:block}
  .elgg-page .social-chat .chat-room{margin-top:0;padding:10px}
  .elgg-page .social-chat .gm-back{display:inline-flex;align-items:center;justify-content:center;font-size:22px;width:34px;height:36px;background:#202f45;border-radius:12px}
- .elgg-page .social-chat .chat-history{height:clamp(250px,calc(100dvh - 396px),650px);padding:8px;margin:6px 0}
+ .elgg-page .social-chat .chat-history{height:clamp(180px,calc(100dvh - 474px),650px);padding:8px;margin:6px 0}
  .elgg-page .social-chat .gm-room-tools{margin:0}
  .elgg-page .social-chat .chat-room>.nx-title{padding-bottom:6px;justify-content:flex-start}
  .elgg-page .social-chat .chat-room>.nx-title>a:last-child{font-size:12px}
+}
+
+.gm-msg-tools>summary{cursor:pointer;list-style:none;font-weight:bold;letter-spacing:2px;color:#bde6fa;line-height:26px;text-align:right;min-width:40px}
+.gm-msg-tools>summary::-webkit-details-marker{display:none}
+.social-chat .chat-bubble>small{display:inline-block;margin-right:6px}
+.social-chat .chat-bubble>span{display:block}
+.social-chat .gm-msg-tools:not([open]){display:inline-block;vertical-align:middle}
+.elgg-page .nx-lobby .nx-quick a.elgg-button-submit{height:auto;min-height:38px;line-height:1.35;padding:8px;box-sizing:border-box;text-align:center;align-content:center;margin:0;font-size:13px}
+@media(max-width:760px){
+ .elgg-page .nx-section,.elgg-page .xp-games{justify-content:flex-start!important}
+ .elgg-page .social-chat .chat-room>form,.elgg-page .social-chat .chat-room>form .elgg-form-body{margin:0;padding:0;gap:6px}
+ .elgg-page .social-chat .chat-history .chat-bubble{margin-block:5px;padding:9px 12px;flex-shrink:0}
+ .elgg-page .social-chat .chat-history{display:block}
+ .elgg-page .social-chat .chat-history .chat-bubble{width:fit-content}
+ .elgg-page .social-chat .chat-history .outgoing{margin-left:auto}
+ .elgg-page .social-chat .chat-room>.gm-writing{min-height:12px;margin:0}
+ .elgg-page .nx-lobby .nx-quick a.elgg-button-submit{font-size:12px}
 }
