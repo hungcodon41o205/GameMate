@@ -72,3 +72,52 @@
  .elgg-page .nx-home .nx-hero{padding:0}
  .elgg-page .nx-home .nx-hero small{display:none}
 }
+
+/* Desktop workspace */
+@media(min-width:1024px){
+ .elgg-page .elgg-page-body>.elgg-inner{max-width:1420px;padding:0 32px 48px!important;margin:auto}
+ .elgg-page .elgg-layout-body{min-width:0;padding:20px!important;border-radius:14px}
+ .elgg-page .elgg-layout-body:has(.nx-home,.gm-clan,.social-cover,.nx-lobby,.sq-friends,.ar,.rw,.gm-editor){padding:0!important;background:transparent}
+ .elgg-page .nx-section{margin:0 0 16px;padding:8px 14px;gap:8px;flex-wrap:wrap}
+ .elgg-page .nx-section strong{margin-right:12px}
+ .elgg-page .nx-section a{padding:8px 14px;border-radius:7px;font-size:14px}
+ .elgg-page .nx-section a[aria-current=page]{background:linear-gradient(105deg,#123c50,#28264b);box-shadow:inset 0 -2px #38e2ee}
+ .elgg-page .elgg-layout-header{padding:0 0 14px;margin:0 0 16px}
+ .elgg-page h1.elgg-heading-main{font-size:25px;line-height:1.3;margin:0}
+ .elgg-page .elgg-page-body>.elgg-inner:has(.elgg-river-layout,.elgg-layout-content>.lfg-results,.elgg-layout-content>.lfg-card,.elgg-layout-content>.lfg-form){max-width:1100px}
+ .elgg-page .elgg-layout-content .lfg-card{padding:18px 22px;border-radius:12px;margin:10px 0 16px;background:linear-gradient(115deg,#142938,#151c30 65%,#201f39);border:1px solid #30425b}
+ .elgg-page .lfg-card h3{font-size:20px;line-height:1.4;margin:8px 0}
+ .elgg-page .lfg-card p:not(.lfg-notes):not(:has(a)){display:inline-block;vertical-align:top;margin:6px 18px 6px 0;font-size:14px;line-height:1.6;overflow-wrap:anywhere;max-width:100%}
+ .elgg-page .lfg-card .lfg-actions{gap:12px;flex-wrap:wrap;margin-top:12px}
+ .elgg-page .lfg-card .lfg-actions:has(>.nx-cta){justify-content:flex-start;border-top:1px solid #344156;padding-top:12px}
+ .elgg-page .lfg-card .lfg-actions:has(>.nx-cta) a{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:8px}
+ .elgg-page .lfg-card .lfg-actions:has(>.nx-cta) a:not(.nx-cta){background:#1b283e;color:#bfeaff}
+ .elgg-page .gm-clan .gm-mast{min-height:90px;padding:14px 20px;margin:12px 0}
+ .elgg-page .gm-clan .gm-mast img{width:60px;height:60px}
+ .elgg-page .gm-clan .gm-mast h1{font-size:26px}
+ .elgg-page .gm-clan>.gm-mobile-fold[open]::details-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start;margin-bottom:14px}
+ .elgg-page .gm-clan>.gm-mobile-fold>:is(.gm-guild-nav,.arc-link,[open]){grid-column:1/-1}
+ .elgg-page .gm-clan>.gm-mobile-fold> :not(summary){margin:0;min-width:0}
+ .elgg-page .gm-clan>.gm-mobile-fold>details:not([open]){padding:12px 14px;font-size:14px}
+ .elgg-page .gm-clan .social-grid>aside{margin-top:0}
+ .elgg-page .gm-clan .chat-room{padding:16px}
+ .elgg-page .gm-clan .gm-silence button{padding:6px 10px;min-height:32px;margin:0}
+ .elgg-page .gm-clan .gm-mobile-fold>.arc-link{padding:9px 14px}
+ .elgg-page .gm-clan .gm-mobile-fold>details>summary{line-height:1.5}
+ .elgg-page .lfg-card .lfg-actions>a:has(.nx-avatar){display:inline-flex;gap:8px;align-items:center}
+ .elgg-page .elgg-layout-content>.lfg-card:first-child{margin-top:0}
+ .elgg-page .gm-clan .chat-room>h3{margin:10px 0;font-size:15px}
+ .elgg-page .gm-clan .chat-history{height:clamp(260px,calc(100dvh - 590px),540px);margin:10px 0}
+ .elgg-page .gm-clan .chat-bubble{flex-shrink:0;padding:10px 14px}
+ .elgg-page .gm-clan .chat-bubble>small{display:inline-block;margin-right:10px;font-size:12px}
+ .elgg-page .nx-compose textarea:not(:focus),.elgg-page .social-grid main .gm-mobile-fold textarea:not(:focus){min-height:62px;height:62px}
+ .elgg-page .nx-compose{padding:16px}
+ .elgg-page .nx-compose .gm-tools{gap:10px;align-items:center;flex-wrap:wrap}
+ .elgg-page .social-cover{min-height:140px;padding:22px 26px;margin:14px 0}
+ .elgg-page .social-cover h1{font-size:28px}
+ .elgg-page .sp-layout{margin-inline:auto;max-width:1040px;gap:18px}
+ .elgg-page .elgg-list-river>.elgg-item{padding:18px;margin:0 0 14px;border-radius:12px}
+ .elgg-page .elgg-river-summary,.elgg-page .elgg-river-message{line-height:1.65;overflow-wrap:anywhere}
+ .elgg-page .nx-box,.elgg-page .social-grid>*{min-width:0}
+ .elgg-page .nx-box :is(h2,h3),.elgg-page .gm-card a{overflow-wrap:anywhere}
+}
