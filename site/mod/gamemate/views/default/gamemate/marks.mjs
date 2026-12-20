@@ -7,8 +7,8 @@ document.addEventListener('click',async event=>{
     if(btn.dataset.copy){
         try{
             await navigator.clipboard.writeText(btn.dataset.copy);
-            btn.querySelector('span').textContent='Đã sao chép';
-            setTimeout(()=>btn.querySelector('span').textContent='Sao chép liên kết',1800);
+            btn.querySelector('.gm-copy-label').textContent='Đã sao chép';
+            setTimeout(()=>btn.querySelector('.gm-copy-label').textContent='Sao chép liên kết',1800);
         }catch{window.prompt('Sao chép liên kết này',btn.dataset.copy);}
         return;
     }

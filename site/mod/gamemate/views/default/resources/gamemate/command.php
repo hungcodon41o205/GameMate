@@ -82,7 +82,7 @@ $metrics=['Thành viên'=>$db->fetchOne("SELECT COUNT(*) FROM $members WHERE cla
 $valid=!$entry['revoked'] && $entry['expires']>$now && $entry['uses']<$entry['quota']; ?>
 <section class="arc-card cmd-pass"><small>#<?= $entry['id'] ?> · <?= $entry['revoked']?'Đã thu hồi':($valid?($group['recruiting']?'Đang mở':'Tạm dừng'):'Hết hiệu lực') ?></small>
 <p>Đã dùng <?= $entry['uses'] ?>/<?= $entry['quota'] ?> lượt · Hết hạn <?= Activity::date($entry['expires']) ?></p>
-<?php if($valid): ?><div class="cmd-fields"><input aria-label="Liên kết mời" readonly value="<?= $e(C::url($clan,'join',$entry['token'])) ?>"><button type="button" data-copy-pass aria-live="polite"><?= elgg_view_icon('copy') ?> <span>Sao chép</span></button><?= $form('revoke',$entry['id']) ?></div><?php endif ?></section>
+<?php if($valid): ?><div class="cmd-fields"><input aria-label="Liên kết mời" readonly value="<?= $e(C::url($clan,'join',$entry['token'])) ?>"><button type="button" data-copy-pass aria-live="polite"><?= elgg_view_icon('copy') ?> <span class="gm-copy-label">Sao chép</span></button><?= $form('revoke',$entry['id']) ?></div><?php endif ?></section>
 <?php endforeach; elseif($tab==='people'): ?>
 <?php foreach($db->fetchAllAssociative("SELECT * FROM $members WHERE clan=? ORDER BY player=? DESC,player",[$clan,$uid]) as $m):
 $id=(int)$m['player']; $u=get_user($id); if(!$u)continue; ?>

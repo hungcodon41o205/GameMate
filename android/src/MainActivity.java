@@ -14,25 +14,13 @@ public class MainActivity extends Activity {
     private static final String LOCAL="http://127.0.0.1:8087";
     private static final String DEFAULT_SERVER="";
     private WebView web;
-    private LinearLayout root, bar;
+    private LinearLayout root;
     private ProgressBar progress;
     private TextView status;
     private String origin;
     private ValueCallback<Uri[]> picker;
 
     private int dp(int n){ return Math.round(n*getResources().getDisplayMetrics().density); }
-
-    private Button button(LinearLayout row,String label,View.OnClickListener click){
-        Button b=new Button(this);
-        b.setText(label);
-        b.setAllCaps(false);
-        b.setTextSize(14);
-        b.setTextColor(0xff79edff);
-        b.setBackgroundColor(0xff172338);
-        b.setOnClickListener(click);
-        row.addView(b,new LinearLayout.LayoutParams(0,dp(48),1));
-        return b;
-    }
 
     private static String normalize(String input){
         String s=input.trim().replaceAll("/+$","");
@@ -97,8 +85,8 @@ public class MainActivity extends Activity {
             }
             @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError err){
                 if(v!=web || !r.isForMainFrame())return;
-                status.setText("Không kết nối được "+origin+"\nKiểm tra máy chủ rồi chọn Tải lại hoặc đổi Máy chủ.");
-                bar.setVisibility(View.VISIBLE);
+                status.setText("Không kết nối được "+origin+"\nChạm để thử lại. Nhấn giữ để đổi máy chủ.");
+
                 status.setVisibility(View.VISIBLE);
                 web.setVisibility(View.GONE);
             }
@@ -118,7 +106,6 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        bar.setVisibility(View.GONE);
         status.setVisibility(View.GONE);
         web.loadUrl(origin+"/gamemate/find");
     }
@@ -133,17 +120,14 @@ public class MainActivity extends Activity {
                 i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());
             return i;
         });
-        bar=new LinearLayout(this);
-        root.addView(bar,new LinearLayout.LayoutParams(-1,-2));
-        button(bar,"GameMate",v->{if(origin==null)configure();else connect(origin);});
-        button(bar,"Tải lại",v->{if(web==null)configure();else if(web.getVisibility()==View.GONE)connect(origin);else {bar.setVisibility(View.GONE);web.reload();}});
-        button(bar,"Máy chủ",v->configure());
         progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
         root.addView(progress,new LinearLayout.LayoutParams(-1,dp(3)));
         status=new TextView(this);
         status.setTextSize(17);
         status.setTextColor(Color.WHITE);
         status.setPadding(dp(22),dp(36),dp(22),dp(20));
+        status.setOnClickListener(v->{if(origin==null)configure();else connect(origin);});
+        status.setOnLongClickListener(v->{configure();return true;});
         root.addView(status);
         setContentView(root);
         String initial=normalize(getPreferences(MODE_PRIVATE).getString("origin",DEFAULT_SERVER));
@@ -161,7 +145,7 @@ public class MainActivity extends Activity {
         picker=null;
     }
     @Override public void onBackPressed(){
-        if(web!=null && web.getVisibility()==View.VISIBLE && web.canGoBack())web.goBack();else if(bar.getVisibility()==View.GONE)bar.setVisibility(View.VISIBLE);
+        if(web!=null && web.getVisibility()==View.VISIBLE && web.canGoBack())web.goBack();
         else super.onBackPressed();
     }
     @Override protected void onPause(){ CookieManager.getInstance().flush();if(web!=null)web.onPause();super.onPause(); }

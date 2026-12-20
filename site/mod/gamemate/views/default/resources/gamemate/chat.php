@@ -51,11 +51,16 @@ ob_start();
  </aside>
  <?php if ($peer): $user=$people[$peer]; ?>
  <section class="nx-box chat-room" data-draft="<?= $uid ?>:dm:<?= $peer ?>" data-peer-id="<?= $peer ?>">
- <div class="nx-title"><a class="gm-back" aria-label="Danh sách trò chuyện" href="?list=1">←</a><a href="<?= $esc($user->getURL()) ?>"><img class="nx-avatar" src="<?= $esc($user->getIconURL('small')) ?>" alt=""> <?= $name($peer) ?> <i class="gm-dot" data-label data-online="<?= $peer ?>">Đang kiểm tra…</i></a><span class="pf-note" hidden data-activity="<?= $peer ?>"></span>
- <a href="<?= elgg_normalize_url('messages/inbox/'.elgg_get_logged_in_user_entity()->username) ?>">Hộp thư</a></div>
- <details class="gm-room-tools"><summary>Công cụ trò chuyện</summary>
+ <header class="dm-person">
+ <a class="gm-back" aria-label="Danh sách trò chuyện" href="?list=1"><?= elgg_view_icon('arrow-left') ?></a>
+ <a class="dm-identity" href="<?= $esc($user->getURL()) ?>"><img class="nx-avatar" src="<?= $esc($user->getIconURL('small')) ?>" alt=""><span><strong><?= $name($peer) ?></strong><i class="gm-dot" data-label data-online="<?= $peer ?>">Đang kiểm tra…</i></span></a>
+ <button type="button" aria-label="Công cụ trò chuyện" aria-expanded="false" aria-controls="dm-tools" id="dm-options"><?= elgg_view_icon('ellipsis-h') ?></button>
+ </header>
+ <div id="dm-tools" class="gm-room-tools" hidden>
+ <span class="pf-note" hidden data-activity="<?= $peer ?>"></span>
+ <a class="arc-link" href="<?= elgg_normalize_url('messages/inbox/'.elgg_get_logged_in_user_entity()->username) ?>">Hộp thư</a>
  <a class="arc-link" href="<?= GameMate\Forum::link('dm',$peer) ?>">Bình chọn</a><?= elgg_view('gamemate/silence',['scope'=>'dm','room'=>$peer]) ?><a class="arc-link" href="<?= htmlspecialchars(GameMate\Archive::link('dm',$peer)) ?>">Tìm tin</a><details><summary>Đặt biệt danh riêng</summary><?= Social::form('alias',['target'=>$peer],'Lưu','Để trống để xóa biệt danh',32) ?></details>
- </details>
+ </div>
  <?php foreach ($threads[$peer]??[] as $pinned): if ($pinned->gm_pin): ?><a class="gm-bookmark" href="#msg-<?= $pinned->guid ?>">📌 <?= $esc(elgg_get_excerpt(strip_tags($pinned->description),55)) ?></a><?php break; endif; endforeach ?>
  <div class="chat-history"  aria-live="polite" data-empty="Chưa có tin nhắn. Gửi lời chào đến <?= $name($peer) ?>!">
  <?php $rx=GameMate\ChatMarks::batch('dm',$peer,'all',$threads[$peer]??[]);

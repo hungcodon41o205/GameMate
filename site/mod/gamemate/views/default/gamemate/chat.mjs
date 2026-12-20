@@ -36,3 +36,27 @@ if (historyPane) {
     }
     setTimeout(refresh, 5000);
 }
+
+const toolsButton = document.querySelector('#dm-options');
+const tools = document.querySelector('#dm-tools');
+const emoji = document.querySelector('.dm-emoji');
+function showTools(show) {
+    tools.hidden = !show;
+    toolsButton.setAttribute('aria-expanded',String(show));
+}
+if (toolsButton && tools) {
+    toolsButton.addEventListener('click',()=>showTools(tools.hidden));
+    document.addEventListener('click',e=>{
+        if (!tools.contains(e.target) && !toolsButton.contains(e.target)) showTools(false);
+        if (emoji && (!emoji.contains(e.target) || e.target.closest('.gm-insert'))) emoji.open=false;
+        if (e.target.closest('.gm-answer')) e.target.closest('.gm-msg-tools')?.removeAttribute('open');
+    });
+    document.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){showTools(false);if(emoji)emoji.open=false;}
+    });
+    const field=document.querySelector('.chat-room > form textarea');
+    field?.addEventListener('input',()=>{
+        field.style.height='auto';
+        field.style.height=Math.min(100,field.scrollHeight+2)+'px';
+    });
+}
