@@ -1,0 +1,19 @@
+<?php $state=$vars['state']; ?>
+<input type="hidden" name="target" value="<?= (int)$vars['target'] ?>">
+<?php if ($state==='blocked'): ?>
+<button type="submit" name="op" value="unblock">Bỏ chặn</button>
+<?php else: ?>
+<?php if ($state==='friends'): ?>
+<a href="<?= elgg_generate_url('gamemate:chat',['peer'=>$vars['target']]) ?>" class="nx-cta">Nhắn tin</a>
+<?php elseif ($state==='sent'): ?>
+<button type="submit" name="op" value="cancel">Rút lời mời</button>
+<?php elseif ($state==='received'): ?>
+<button type="submit" class="nx-cta" name="op" value="accept">Chấp nhận</button>
+<button type="submit" name="op" value="decline">Từ chối</button>
+<?php elseif ($state==='discover'): ?>
+<button type="submit" name="op" value="invite" class="nx-cta">＋ Kết bạn</button>
+<?php endif ?>
+<details><summary aria-label="Quản lý liên hệ">•••</summary>
+<?php if ($state==='friends'): ?><button type="submit" name="op" value="remove">Hủy kết bạn</button><?php endif ?>
+<button type="submit" name="op" value="block">Chặn liên hệ</button></details>
+<?php endif ?>

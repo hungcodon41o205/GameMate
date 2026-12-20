@@ -1,0 +1,14 @@
+.lib header{border-left:4px solid #54e9ef}
+.lib nav a.active{color:#83f7ff;border-color:#54cfdb;background:#154252}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.lib-grid .arc-card{margin:0;padding:16px;min-width:0}
+.lib .arc-card img.gm-asset{margin:16px auto;width:100%;object-fit:contain;background:#0c1321;border-radius:12px}
+.lib-grid .arc-card img.gm-asset{height:180px;object-fit:contain}
+.lib p{margin:16px 0;line-height:1.55;color:#d3e0f5}
+.lib-next{display:inline-block;margin-left:14px}
+.lib-controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:16px}
+.lib-controls button{font-size:14px;height:auto}
+.lib-controls button+button{background:#202f47;color:#c4e6ff}
+.lib-controls label{flex:1 1 250px;min-width:0}
+.lib-controls select{width:100%}
+.lib nav{margin-top:12px}

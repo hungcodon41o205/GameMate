@@ -1,0 +1,127 @@
+<?php
+return [
+    'plugin' => ['name' => 'GameMate', 'activate_on_install' => true],
+    'entities' => [
+        ['type' => 'object', 'subtype' => 'gm_post', 'class' => \GameMate\Post::class],
+        ['type' => 'object', 'subtype' => 'gm_profile', 'class' => \GameMate\GameProfile::class],
+    ],
+    'actions' => [
+        'gamemate/spaces'=>['access'=>'logged_in'],
+        'gamemate/rules'=>['access'=>'logged_in'],
+        'gamemate/command'=>['access'=>'logged_in'],
+        'gamemate/library'=>['access'=>'logged_in'],
+        'gamemate/chatmark'=>['access'=>'logged_in'],
+        'gamemate/forum'=>['access'=>'logged_in'],
+        'gamemate/bookmark'=>['access'=>'logged_in'],
+        'gamemate/preferences'=>['access'=>'logged_in'],
+        'gamemate/arena'=>['access'=>'logged_in'],
+        'gamemate/activity'=>['access'=>'logged_in'],
+        'gamemate/mark'=>['access'=>'logged_in'],
+        'gamemate/rewards'=>['access'=>'logged_in'],
+        'gamemate/invite'=>['access'=>'logged_in'],
+        'gamemate/lobbychat'=>['access'=>'logged_in'],
+        'gamemate/lobby'=>['access'=>'logged_in'],
+        'gamemate/friend'=>['access'=>'logged_in'],
+        'gamemate/live'=>['access'=>'logged_in'],
+        'gamemate/manage'=>['access'=>'logged_in'],
+        'gamemate/feed' => ['access'=>'logged_in'],
+        'gamemate/social' => ['access'=>'logged_in'],
+        'gamemate/hub' => ['access' => 'logged_in'],
+        'gamemate/team' => ['access' => 'logged_in'],
+        'gamemate/post/save' => ['access' => 'logged_in'],
+        'gamemate/post/close' => ['access' => 'logged_in'],
+        'gamemate/profile/save' => ['access' => 'logged_in'],
+        'gamemate/profile/delete' => ['access' => 'logged_in'],
+    ],
+    'view_extensions' => [
+        'object/elements/summary' => ['gamemate/reply'=>['priority'=>900]],
+        'page/elements/body' => ['gamemate/section' => ['priority'=>100]],
+        'profile/wrapper' => ['gamemate/cards' => []],
+        'elgg.css' => ['gamemate/dark.css' => ['priority' => 999], 'gamemate/nexus.css' => ['priority' => 1000]],
+        'walled_garden.css' => ['gamemate/dark.css' => ['priority' => 999], 'gamemate/nexus.css' => ['priority' => 1000]],
+    ],
+    'routes' => [
+        'gamemate:lobby'=>['path'=>'/gamemate/lobby/{guid}','resource'=>'gamemate/lobby','requirements'=>['guid'=>'[0-9]+'],'middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:forum'=>['path'=>'/gamemate/forum','resource'=>'gamemate/forum','middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:rules'=>['path'=>'/gamemate/rules','resource'=>'gamemate/rules','middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:command'=>['path'=>'/gamemate/command','resource'=>'gamemate/command','middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:library'=>['path'=>'/gamemate/library','resource'=>'gamemate/library','middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:archive'=>['path'=>'/gamemate/archive','resource'=>'gamemate/archive','middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:preferences'=>['path'=>'/gamemate/preferences','resource'=>'gamemate/preferences','middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:arena'=>['path'=>'/gamemate/arena','resource'=>'gamemate/arena','middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:groups'=>['path'=>'/gamemate/groups','resource'=>'gamemate/groups','middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:review'=>['path'=>'/gamemate/review','resource'=>'gamemate/review','middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:rewards'=>['path'=>'/gamemate/rewards','resource'=>'gamemate/rewards','middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:friends'=>['path'=>'/gamemate/friends','resource'=>'gamemate/friends','middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:media'=>['path'=>'/gamemate/media/{scope}/{ref}', 'controller'=>\GameMate\Media::class,
+            'requirements'=>['scope'=>'avatar|banner|room|group|dm|feed|cover|clip','ref'=>'[0-9]+']],
+        'gamemate:clan' => ['path'=>'/gamemate/clan/{id}','resource'=>'gamemate/clan','requirements'=>['id'=>'[0-9]+'],'middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:ranks' => ['path'=>'/gamemate/ranks','resource'=>'gamemate/ranks','middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class]],
+        'gamemate:community' => [
+            'path'=>'/gamemate/community',
+            'resource'=>'gamemate/community',
+            'middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class],
+        ],
+        'gamemate:chat' => [
+            'path'=>'/gamemate/chat',
+            'resource'=>'gamemate/chat',
+            'middleware'=>[\Elgg\Router\Middleware\Gatekeeper::class],
+        ],
+        'gamemate:hub' => [
+            'path' => '/gamemate/hub/{tab}',
+            'resource' => 'gamemate/hub',
+            'requirements' => ['tab' => 'schedule|alerts|suggestions'],
+            'middleware' => [\Elgg\Router\Middleware\Gatekeeper::class],
+        ],
+        'gamemate:teams' => [
+            'path' => '/gamemate/teams',
+            'resource' => 'gamemate/teams',
+            'middleware' => [\Elgg\Router\Middleware\Gatekeeper::class],
+        ],
+        'gamemate:add' => [
+            'path' => '/gamemate/post/add',
+            'resource' => 'gamemate/edit',
+            'middleware' => [\Elgg\Router\Middleware\Gatekeeper::class],
+        ],
+        'gamemate:edit' => [
+            'path' => '/gamemate/post/edit/{guid}',
+            'resource' => 'gamemate/edit',
+            'middleware' => [\Elgg\Router\Middleware\Gatekeeper::class],
+        ],
+        'view:object:gm_post' => [
+            'path' => '/gamemate/post/{guid}',
+            'resource' => 'gamemate/detail',
+            'requirements' => ['guid' => '[0-9]+'],
+            'middleware' => [\Elgg\Router\Middleware\Gatekeeper::class],
+        ],
+        'gamemate:profile' => [
+            'path' => '/gamemate/profile',
+            'resource' => 'gamemate/profile',
+            'middleware' => [\Elgg\Router\Middleware\Gatekeeper::class],
+        ],
+        'gamemate:find' => [
+            'path' => '/gamemate/find',
+            'resource' => 'gamemate/find',
+            'middleware' => [\Elgg\Router\Middleware\Gatekeeper::class],
+        ],
+    ],
+    'events' => [
+        'create:before'=>['relationship'=>[\GameMate\Friends::class.'::guard'=>[]]],
+        'action:validate'=>['messages/send'=>[\GameMate\Friends::class.'::guardMail'=>[]]],
+        'create:after'=>['relationship'=>[\GameMate\Live::class.'::onComment'=>[]]],
+        'logout:after'=>['user'=>[\GameMate\Live::class.'::offline'=>[]]],
+        'view' => [
+            'river/object/thewire/create' => [\GameMate\Threads::class . '::river' => []],
+        ],
+        'view_vars' => [
+            'page/list/all' => [\GameMate\Threads::class . '::listing' => []],
+        ],
+        'register' => [
+            'menu:site' => [\GameMate\Menu::class . '::register' => []],
+        ],
+    ],
+];
+
+
+
+

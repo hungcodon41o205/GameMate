@@ -1,0 +1,45 @@
+.sp-layout{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2.6fr) minmax(255px,1.15fr);align-items:start;gap:16px}
+.sp-layout>*{min-width:0;overflow-wrap:anywhere}
+.sp-layout h2,.sp-review h1{margin:10px 0 18px;color:#edf7ff}
+.sp-layout small,.sp-review small{color:#9cb9d9;font-size:13px;display:block}
+.sp-config summary,.sp-report summary{cursor:pointer;color:#8ddfff;font-weight:600;overflow-wrap:anywhere}
+.sp-config{margin:12px 0}
+.sp-config details{border-top:1px solid #34425b;padding-top:12px;margin-top:14px}
+.sp-form{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0;min-width:0}
+.sp-config .sp-form{display:grid;grid-template-columns:minmax(0,1fr)}
+.sp-form input:not([type=checkbox]),.sp-form select{min-width:0;width:100%;flex:1;padding:10px 12px;box-sizing:border-box;border-radius:10px;border:1px solid #374a6a;background:#0a1223;color:#eef6ff}
+.sp-form label{font-size:14px;overflow-wrap:anywhere}
+.sp-form input[type=checkbox]{accent-color:#65e7fb}
+.sp-check{max-height:225px;overflow:auto}
+.sp-check label{display:block;padding:6px 0}
+.sp-btn,.sp-link{display:inline-block;padding:9px 13px;border-radius:10px;background:#1b304a;border:1px solid #375071;color:#b9dcff;cursor:pointer;font:600 14px/1.4 "Segoe UI",sans-serif;overflow-wrap:anywhere}
+.sp-link{margin:5px 0}
+.sp-layout aside .sp-link{display:block}
+.sp-btn,.sp-link.on,.sp-link:hover{color:#06182a;background:#63e6f6}
+.sp-btn.warn{background:#382338;color:#ffacbb;border-color:#704155}
+.sp-member{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #293754}
+.sp-member img{width:35px;height:35px;border-radius:50%}
+.sp-member>div{min-width:0;flex:1}
+.sp-member .sp-btn{padding:5px 8px}
+.sp-member .sp-form,.sp-member form{margin:0}
+.sp-log{height:clamp(320px,46vh,530px);overflow:auto;display:flex;flex-direction:column;gap:15px;padding:16px;background:#0a1120;border-radius:14px}
+.sp-log>div{align-self:flex-start;max-width:88%}
+.sp-log>div.mine{align-self:flex-end}
+.sp-log .mine small{text-align:right}
+.sp-log p,.sp-reason{background:#1b2942;border-radius:4px 14px 14px;padding:11px 14px;margin:5px 0;white-space:pre-wrap}
+.sp-log .mine p{background:#104055;border-radius:14px 4px 14px 14px}
+a.sp-tag{background:#23465e;color:#83f0ff;padding:1px 4px;border-radius:5px;overflow-wrap:anywhere}
+.sp-report{font-size:13px;white-space:normal;margin:6px 0}
+.sp-report summary{color:#9cadc8;font-weight:400}
+.sp-review{max-width:900px;margin:auto;overflow-wrap:anywhere}
+.sp-review article{margin:16px 0}
+.sp-review nav{display:flex;gap:8px;flex-wrap:wrap}
+.sp-review form{margin:0}
+.sp-review .sp-reason{border-left:3px solid #f2bf76}
+.gm-channels a{overflow-wrap:anywhere;max-width:100%}
+@media(max-width:1100px){.sp-layout{grid-template-columns:minmax(0,1fr)}.sp-layout aside .sp-link{display:inline-block}.sp-form input:not([type=checkbox]){font-size:14px}.sp-layout aside{padding:14px}.sp-log{padding:10px}}
+
+.sp-picker{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;flex-basis:100%;width:100%;max-height:180px;overflow:auto}
+.sp-picker:empty{display:none}
+.sp-picker button{border:1px solid #376085;border-radius:8px;padding:8px;color:#91f1ff;background:#152944;cursor:pointer;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.sp-picker button:hover{background:#284867}

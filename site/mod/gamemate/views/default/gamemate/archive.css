@@ -1,0 +1,31 @@
+.arc{max-width:1050px;margin:20px auto;color:#e4edff;overflow-wrap:anywhere}
+.arc header,.arc-card,.arc-form{padding:clamp(14px,2vw,24px);background:#141c2d;border:1px solid #2a3954;border-radius:16px;margin-bottom:14px}
+.arc header{background:linear-gradient(110deg,#112d41,#1d1b3b)}
+.arc h1,.arc h3{color:white;margin:8px 0 14px}
+.arc small,.arc strong,.arc a,.arc-link{color:#60ebf7;font-size:14px}
+.arc time,.arc label,.arc>p{color:#acbad3;font-size:13px;font-weight:400}
+.arc time,.arc strong{display:inline-block;margin-left:8px}
+.arc nav,.arc-form,.arc-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.arc-form{align-items:end}
+.arc label{flex:1 1 125px;min-width:0}
+.arc label:first-of-type{flex-basis:200px}
+.arc input,.arc select,.arc button,.arc nav a{box-sizing:border-box;background:#0b1120;color:#edf5ff;border:1px solid #394960;border-radius:9px;padding:8px 12px;height:40px;font:inherit;max-width:100%}
+.arc label>*{display:block;width:100%;margin-top:6px}
+.arc button{background:#55e2f1;color:#061623;font-weight:700;cursor:pointer}
+.arc button.muted{background:#302234;color:#ffb5c6}
+.arc button:hover,.arc nav a:hover{border-color:white}
+.arc-actions{margin-top:14px;font-size:14px}
+.arc-card img,.arc-card video{max-width:100%;max-height:260px;display:block}
+.arc-link{display:inline-flex;align-items:center;padding:5px 9px;border-radius:8px;background:#152b42;margin:4px;font-size:13px}
+[id^=msg-]:target,[id^=group-msg-]:target{outline:2px solid #52eafa;outline-offset:-2px;border-radius:10px}
+@media(max-width:560px){.arc label:first-of-type{flex-basis:100%}.arc-actions select{width:100%}.arc nav a{font-size:13px}.arc time{display:block;margin:5px 0}}
+
+.gm-silence{display:inline-block;vertical-align:middle;margin:4px}
+.gm-silence form,.gm-silence fieldset{margin:0;padding:0;border:0}
+.gm-silence button{color:#c2d8ef;background:#18263b;border:1px solid #334963;padding:5px 9px;border-radius:8px;font-size:13px;cursor:pointer}
+.gm-silence button:hover{color:#72eeff}
+
+.gm-guild-nav{display:flex;gap:10px;flex-wrap:wrap}
+.gm-guild-nav a{display:flex;align-items:center;justify-content:center;flex:1 1 128px;background:#142338;color:#8ceaf7;padding:10px 8px;border:1px solid #344762;border-radius:10px;font-weight:600;text-align:center;font-size:14px}
+.gm-guild-nav a:hover{background:#173b48;border-color:#4de1f5}
+@media(max-width:500px){.gm-guild-nav a{flex-basis:100%}}

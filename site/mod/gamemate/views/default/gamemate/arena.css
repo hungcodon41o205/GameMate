@@ -1,0 +1,42 @@
+.ar{max-width:1160px;margin:auto;color:#b8cae3;line-height:1.55;overflow-wrap:anywhere}
+.ar header,.ar-line,.ar nav,.ar-filter,.ar-score{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.ar header{background-position:center;background-size:cover;padding:34px;border-radius:18px;border:1px solid #334966;min-height:185px}
+.ar header>div{min-width:0;flex:1 1 390px}
+.ar h1,.ar h2,.ar h3{color:white;line-height:1.3;margin:10px 0}
+.ar h1{font-size:clamp(26px,3vw,38px)}.ar h2{margin-top:24px;font-size:22px}.ar h3{font-size:19px}
+.ar small{font-size:13px;color:#a4bddc}.ar header small{color:#6ffbe4;letter-spacing:1.5px;font-weight:700}
+.ar header a{background:#0b1526de;border-radius:12px;padding:14px 20px;color:#ffdc87;border:1px solid #526078}
+.ar nav{justify-content:flex-start;border-bottom:1px solid #2a3950;margin:14px 0 20px;gap:4px}
+.ar nav a{font-weight:600;padding:12px 19px;border-bottom:3px solid transparent;color:#bcd0e9}
+.ar nav a.on,.ar nav a:hover{color:#68f2ee;background:#102938;border-color:#51deeb}
+.ar-box{min-width:0;padding:19px;border-radius:15px;border:1px solid #30405a;background:linear-gradient(135deg,#19263e,#0e1626);margin:14px 0}
+.ar-grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}
+.ar-grid>.ar-box{margin:0}
+.ar p{margin:10px 0}
+.ar strong,.ar summary,.ar .won{color:#72ede3}
+.ar summary{cursor:pointer;font-weight:650;margin:9px 0}
+.ar .ar-create>summary{margin:0;padding:5px 0}
+.ar details{margin-top:12px}
+.ar progress{appearance:none;border:none;height:10px;border-radius:15px;width:100%;margin-top:14px;overflow:hidden}
+.ar progress::-webkit-progress-bar{background:#273752}.ar progress::-webkit-progress-value{background:linear-gradient(90deg,#6881ff,#58f0d9)}
+.ar-reward{text-align:center;background:radial-gradient(ellipse at center top,color-mix(in srgb,var(--glow) 14%,#131c31),#101829 78%)}
+.ar-reward.available{border-color:var(--glow)}.ar-reward.taken{border-color:#377266}
+.ar-gem{display:grid;place-items:center;margin:21px auto 15px;width:64px;height:64px;color:var(--glow);font-size:34px;border:2px solid var(--glow);border-radius:50%;box-shadow:0 0 24px color-mix(in srgb,var(--glow) 25%,transparent);background:#101c33}
+.ar-btn{display:inline-block;background:#62e4f8;border:0;border-radius:9px;padding:9px 16px;color:#06172b;font:650 14px/1.45 "Segoe UI",sans-serif;cursor:pointer}
+.ar-btn.alt{background:#253855;color:#dbeaff}
+.ar-btn:hover{filter:brightness(1.15);color:#07162b;background:#87fff1}
+.ar form,.ar .elgg-field{margin:0}.ar .ar-filter{justify-content:flex-start}
+.ar-fields{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:8px 0}
+.ar-reward .ar-fields{justify-content:center}
+.ar-create .ar-fields{display:grid;grid-template-columns:minmax(0,1fr);max-width:700px}
+.ar-create .ar-btn{justify-self:start}
+.ar input,.ar textarea,.ar select{display:block;width:100%;box-sizing:border-box;min-width:0;max-width:100%;color-scheme:dark;color:#ebf6ff;background:#0a1325;border:1px solid #334969;border-radius:9px;padding:10px 12px;font-size:15px}
+.ar-filter select{width:auto}.ar-score{gap:8px}.ar-score input{width:72px}
+.ar .ar-cover,.ar video.gm-asset{width:100%;height:auto;aspect-ratio:16/9;background:#060c16;object-fit:contain;margin:0 0 14px;border-radius:10px}.ar .ar-cover{object-fit:cover}
+.ar-win{background:linear-gradient(115deg,#443422,#182038);border-color:#a57a44;text-align:center}.ar-win small{color:#ffda73;font-weight:bold;letter-spacing:2px}
+.ar-side{padding:9px 0;border-bottom:1px solid #33405a}.ar-side span{flex:1}
+.ar-bracket{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));align-items:center}
+@media(max-width:930px){.ar-grid:not(.ar-bracket){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:630px){.ar-grid:not(.ar-bracket){grid-template-columns:minmax(0,1fr)}.ar header,.ar-box{padding:15px}.ar nav a{padding:10px 8px;font-size:14px}.ar-filter select{width:100%}.ar-filter{width:100%}.ar header a{padding:9px 12px}.ar small{letter-spacing:0}}
+
+@media(min-width:931px){.ar-grid>.ar-media:only-child{grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr;column-gap:24px;align-content:center}.ar-media:only-child .gm-asset,.ar-media:only-child .ar-cover{grid-row:1/8;align-self:center;margin:0}.ar-media:only-child .ar-btn{justify-self:start}.ar-media:only-child small{align-self:end}}

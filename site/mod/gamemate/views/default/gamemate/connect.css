@@ -1,0 +1,28 @@
+.iv-box{min-width:0;background:linear-gradient(120deg,#151e32,#101624);border:1px solid #303e57;border-radius:16px;margin:16px 0;padding:18px;color:#ebf3ff;overflow-wrap:anywhere}
+.iv-box summary{cursor:pointer;font-weight:700;color:#79eaff}
+.iv-box small{font-size:13px;color:#abc1db;font-weight:500}
+.iv-box summary small{display:inline-block;margin-left:8px;white-space:nowrap}
+.iv-pin{margin-top:12px;border-left:3px solid #63e6fa;padding:10px 14px;background:#153044;border-radius:6px}
+.iv-pin small{color:#71ebfe;font-size:11px;letter-spacing:1px}
+.iv-chat form button[type=button]{background:#1c2942;color:#b7daf6}
+@media(max-width:600px){.iv-chat form input{flex-basis:65%}.iv-chat form button{font-size:12px;padding:8px}.iv-box summary small{display:block;margin:6px 0 0 16px}}
+.iv-row,.iv-actions,.iv-chat form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.iv-row>strong,.iv-row>div{flex:1;min-width:100px}
+.iv-row>img,.iv-chat img{width:42px;height:42px;object-fit:cover;border-radius:13px}
+.iv-row h3{margin:5px 0;color:white}
+details.iv-box .iv-row{border-top:1px solid #2b354a;padding-top:12px;margin-top:12px}
+.iv-box form,.iv-box .elgg-field{margin:0;max-width:100%}
+.iv-box button,.iv-box select,.iv-chat input{font:inherit;font-size:14px;border:1px solid #394966;border-radius:10px;background:#18243c;color:#e0edff;padding:9px 14px;height:auto;line-height:1.45;cursor:pointer}
+.iv-box button:is([value=send],[value=accept]),.iv-chat form button{background:#63e6fa;color:#081625;font-weight:bold;border-color:transparent}
+.iv-box button:hover{border-color:#81edff;filter:brightness(1.18)}
+.iv-chat input{flex:1;min-width:0;cursor:text;background:#0b1120}
+.iv-chat .iv-actions{margin:12px 0;gap:6px}
+.iv-chat .iv-actions button{font-size:13px;padding:6px 10px;border-radius:20px}
+.iv-chat [role=log]{display:flex;flex-direction:column;gap:14px;background:#090f1d;border-radius:12px;padding:16px;min-height:118px;max-height:340px;overflow:auto;margin-top:14px}
+.iv-chat [role=log]:empty:before{content:"Chưa có tin nhắn. Cùng bàn chiến thuật trước trận nhé!";margin:auto;color:#99aecb;text-align:center}
+.iv-chat [role=log]>div{display:flex;align-items:start;gap:10px;max-width:90%}
+.iv-chat [role=log] img{border-radius:50%;width:34px;height:34px}
+.iv-chat [role=log] span{display:block;border-radius:4px 14px 14px;background:#202d45;padding:9px 14px;margin-top:4px;white-space:pre-wrap}
+.iv-chat .iv-self{align-self:flex-end;flex-direction:row-reverse;text-align:right}
+.iv-chat .iv-self span{background:#123b50;border-radius:14px 4px 14px 14px;text-align:left}
+@media(max-width:600px){.iv-box{padding:12px}.iv-actions{gap:6px}.iv-box.iv-row>form{width:100%}.iv-actions select{width:100%}.iv-chat [role=log]{padding:10px}.iv-chat [role=log]>div{max-width:100%}}

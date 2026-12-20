@@ -1,0 +1,40 @@
+.pf,.pf-topics{max-width:1100px;margin:auto;overflow-wrap:anywhere;color:#dce6f7}
+.pf header,.pf nav,.pf-actions,.pf-modes,.pf-head,.pf-topics nav,.pf-switch{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.pf header{padding:28px;gap:24px;border-radius:18px;border:1px solid #354668;background-position:center;background-size:cover}
+.pf header>div{flex:1;min-width:160px}
+.pf header img{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 3px #162237,0 0 0 5px #72ebeb}
+.pf h1,.pf h2,.pf-topics h2{color:#f5f9ff;margin:6px 0 14px;line-height:1.25}
+.pf h1{font-size:30px}.pf h2,.pf-topics h2{font-size:21px}
+.pf small,.pf-mode{color:#73ede1;font-size:13px;letter-spacing:1px}
+.pf-mode{padding:5px 10px;background:#143146;border-radius:10px;display:inline-block;margin-right:7px}
+.pf-current{margin:6px 0;font-weight:500}
+.pf header span,.pf section p,.pf-topics p{font-size:14px;color:#afc2dd;line-height:1.6}
+.pf nav,.pf-actions,.pf-topics nav{margin:18px 0}
+.pf nav a,.pf-topics a{color:#99ddff}
+.pf-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:18px}
+.pf-grid section,.pf-topics{padding:22px;background:linear-gradient(140deg,#19253c,#101725);border:1px solid #31435e;border-radius:16px;min-width:0}
+.pf-topics{margin:0 0 16px;max-width:none}
+.pf-grid section>label{display:block;margin-top:14px;font-size:14px}
+.pf-grid select,.pf-grid input[name=note]{display:block;width:100%;font:inherit;box-sizing:border-box;border-radius:10px;background:#0a1425;color:white;padding:10px 12px;border:1px solid #354763;margin-top:6px}
+.pf-modes,.pf-topics nav{gap:7px}
+.pf-modes label,.pf-topics nav a,.pf-btn{display:inline-flex;align-items:center;gap:5px;padding:10px 13px;color:#ceddf3;background:#17253c;border:1px solid #374962;border-radius:10px;font:600 14px/1.35 "Segoe UI",sans-serif;cursor:pointer}
+.pf-modes label:has(:checked),.pf-topics nav a[aria-current],.pf-topics nav a:hover{background:#12364b;border-color:#56dbf1;color:#8df2ff}
+.pf-modes input{width:14px;height:14px;accent-color:#45dfee}
+.pf-grid section>label.pf-switch{display:flex;justify-content:space-between;cursor:pointer;padding:14px;border-radius:10px;background:#101b2d;border:1px solid #293a57}
+.pf-switch input[type=checkbox]{appearance:none;width:42px;height:24px;background:#34435e;border:1px solid #516786;border-radius:16px;cursor:pointer;padding:3px;box-sizing:border-box}
+.pf-switch input:before{content:"";display:block;background:white;border-radius:50%;height:16px;width:16px}
+.pf-switch input:checked{background:#14647c;border-color:#44eaff}
+.pf-switch input:checked:before{transform:translateX(17px);background:#85faff}
+.pf-head{justify-content:space-between}.pf-btn{background:#67e7f9;color:#081932}.pf-btn.alt{background:#1b2b43;color:#d6e4ff}
+.gm-dot[data-state=looking]{color:#78dcff}.gm-dot[data-state=busy]{color:#ff7c97}.gm-dot[data-state=away]{color:#fbd077}
+.gm-dot[data-state=looking]::before{background:#55d6ff}.gm-dot[data-state=busy]::before{background:#ff638c}.gm-dot[data-state=away]::before{background:#ffbf47}.gm-dot[data-state=invisible]::before{background:#91a1b8}
+.gm-dot[data-state]::before{box-shadow:none}
+.pf-note:not([hidden]){display:block;background:#142b40;color:#c1ebff;font:500 14px/1.55 "Segoe UI",sans-serif;padding:7px 11px;border-radius:10px;max-width:100%;overflow-wrap:anywhere;margin:6px 0;box-sizing:border-box;white-space:normal}
+.sq-friends .pf-find{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}
+.pf-find select{width:auto;max-width:100%;min-width:0;background:#0d192c;border:1px solid #344761;color:#e5f4ff;border-radius:9px;padding:10px 12px}
+.pf-find .pf-btn{padding:9px 13px}
+.social-chat .nx-title{flex-wrap:wrap}
+.social-chat .nx-title .pf-note{flex-basis:100%;order:3;min-width:0}
+.social-chat aside>.nx-cta{margin-bottom:15px}
+.pf-link{display:inline-block;margin:12px 0}
+@media(max-width:760px){.pf-grid{grid-template-columns:minmax(0,1fr)}.pf header,.pf-grid section,.pf-topics{padding:16px}.pf header img{height:56px;width:56px}.pf header{gap:16px}.pf h1{font-size:23px}.pf-modes label,.pf-topics nav a,.pf-btn{padding:8px 11px;font-size:13px}.pf-topics .gm-alert-tabs{flex-wrap:wrap}}

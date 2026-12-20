@@ -1,0 +1,29 @@
+.wm,.wm-filter{min-width:0;overflow-wrap:anywhere}
+.wm{margin:12px 0;color:#bdcbe0}
+.wm-bar,.wm-tools,.wm-filter nav,.wm-filter form{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.wm button,.wm-filter button,.wm-filter nav a{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:#c4d6ef;border:1px solid #30415c;border-radius:10px;background:#152137;font:600 14px/1.4 "Segoe UI",sans-serif;padding:8px 12px}
+.wm-bar button{font:17px "Segoe UI Emoji",sans-serif;min-width:40px;min-height:36px;padding:6px 10px;border-radius:20px}
+.wm-bar b{font:600 14px "Segoe UI",sans-serif}
+.wm-tools,.wm-filter nav{margin-top:12px}
+.wm-tools button{border-color:transparent;background:#182234;font-size:13px}
+.wm button:hover,.wm-filter nav a:hover,.wm button[aria-pressed=true],.wm-filter nav a[aria-current]{background:#103548;color:#7defff;border-color:#3ebed8}
+.wm[aria-busy=true]{opacity:.65;pointer-events:none}
+.wm-who{font-size:13px;margin:9px 0}
+.wm-who summary{cursor:pointer;color:#aec5dd}
+.wm-who a{display:block;padding:4px 0}
+.wm-filter form input[type=search]{flex:1;min-width:0;width:auto;border:1px solid #324561;background:#0a1223;color:#fff;border-radius:10px;padding:10px}
+.wm-filter form button{background:#63e1fc;color:#0a1726}
+.wm-filter>a{display:inline-block;margin-top:12px}
+.social-reply:target,.social-entry:target{outline:1px solid #418ba5;scroll-margin-top:100px}
+@media(max-width:600px){.wm-bar,.wm-tools,.wm-filter nav{gap:5px}.wm button,.wm-filter nav a{padding:7px 9px}.wm-bar button{min-width:36px;padding:6px}.wm-tools button{font-size:12px}}
+
+.social-reply .wm{white-space:normal;margin:8px 0}
+.wm{container-type:inline-size}
+@container (max-width:345px){
+ .wm-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .wm-bar button{padding:6px 2px;min-width:0;flex-wrap:wrap}
+}
+@media(max-width:600px){.wm-filter form input[type=search]{font-size:14px}}
+
+.wm-author{display:inline-block;max-width:100%;vertical-align:middle}
+@media(max-width:600px){.social-reply .wm-author{display:block;margin:6px 0}}

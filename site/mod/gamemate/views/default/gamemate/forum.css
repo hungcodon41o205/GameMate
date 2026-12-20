@@ -1,0 +1,29 @@
+.fx{max-width:940px}
+.fx header{border-left:4px solid #4be1fc}
+.fx .arc-card{background:linear-gradient(135deg,#182337,#111827)}
+.fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.fx p{color:#b8c8e0;line-height:1.6;margin:12px 0}
+.fx summary{cursor:pointer;color:#78eaff;font-weight:600;padding:6px 0}
+.fx form{margin:12px 0 0}
+.fx fieldset,.fx-grid>*{min-width:0}
+.fx input:not([type=checkbox]):not([type=hidden]),.fx textarea{width:100%;margin:5px 0;box-sizing:border-box;background:#0c1525;color:white;border:1px solid #37506d;border-radius:10px;padding:12px}
+.fx textarea{min-height:90px}
+.fx input[type=checkbox]{display:inline-block;vertical-align:middle;accent-color:#54e8ff;width:18px;height:18px;margin:0 8px 0 0;padding:0}
+.fx label{display:block;margin:14px 0;color:#dfebff;font-size:15px}
+.fx button{margin-top:8px;height:auto}
+.fx-person,.fx-reply{border-top:1px solid #32415b;padding:16px 0}
+.fx-reply{padding-left:18px;border-left:2px solid #50649d}
+.fx .fx-option{background:linear-gradient(90deg,#203f64 var(--pct),#0c1526 var(--pct));width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;text-align:left;color:#edf6ff;border:1px solid #364763;white-space:normal;opacity:1}
+.fx .fx-option b{white-space:nowrap;color:#93e7ff;font-size:14px}
+.fx .fx-option.chosen,.fx .fx-option:hover{border-color:#4ae6ef;background:linear-gradient(90deg,#125061 var(--pct),#0b2031 var(--pct))}
+.fx .fx-option:disabled{cursor:default}
+.fx .fx-root{border-left:3px solid #aa87ff}
+.fx .fx-person select{flex:1;min-width:0}
+.gm-ops{flex-wrap:wrap}
+@media(max-width:700px){.fx-grid{grid-template-columns:minmax(0,1fr);gap:6px}.fx .fx-option{padding:12px 9px}.fx h1{font-size:24px}}
+.fx .fx-date{border-left:3px solid #60e9ee}
+.fx .fx-date strong{margin:0;font-size:18px}
+.fx .fx-date details{margin-top:10px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fx-chips span{border:1px solid #315067;padding:6px 12px;background:#102838;color:#aef6ff;border-radius:20px}
+.fx label select{max-width:100%;display:block;margin:8px 0}
