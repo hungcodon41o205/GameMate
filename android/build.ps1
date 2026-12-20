@@ -29,7 +29,7 @@ try {
         $bytes = New-Object byte[] 32
         [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
         [Convert]::ToBase64String($bytes) | Set-Content $passwordFile -Encoding ascii
-        Invoke-BuildTool "$bin/keytool.exe" -genkeypair -alias gamemate -keystore $store -storepass:file $passwordFile -keyalg RSA -keysize 3072 -validity 10000 -dname 'CN=GameMate Local'
+        Invoke-BuildTool "$bin/keytool.exe" -genkeypair -alias gamemate -keystore $store '-storepass:file' $passwordFile -keyalg RSA -keysize 3072 -validity 10000 -dname 'CN=GameMate Local'
     }
     Invoke-BuildTool "$bin/java.exe" -jar "$tools/lib/apksigner.jar" sign --ks $store --ks-pass "file:$passwordFile" --out build/GameMate.apk "$out/aligned.apk"
     Invoke-BuildTool "$bin/java.exe" -jar "$tools/lib/apksigner.jar" verify --verbose build/GameMate.apk
