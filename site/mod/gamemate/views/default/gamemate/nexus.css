@@ -509,3 +509,15 @@ body {background:radial-gradient(ellipse at 10% 0,#101927 0,transparent 46%),#0a
  .elgg-page .social-chat .chat-room>.gm-writing{min-height:12px;margin:0}
  .elgg-page .nx-lobby .nx-quick a.elgg-button-submit{font-size:12px}
 }
+
+@media(min-width:970px){
+ .elgg-page .social-chat.gm-open-room{align-items:stretch}
+ .elgg-page .social-chat.gm-open-room>aside{height:0;min-height:100%;max-height:none;box-sizing:border-box}
+ .elgg-page .social-chat.gm-open-room .chat-history{height:clamp(260px,calc(100dvh - 476px),720px)}
+ .elgg-page .social-chat.gm-open-room .chat-bubble{flex-shrink:0}
+ .elgg-page .social-chat.gm-open-room .chat-room>form{margin:0}
+ .elgg-page .social-chat.gm-open-room .chat-room>.gm-writing{min-height:12px;margin:0}
+}
+@media(min-width:970px) and (max-width:1260px){
+ .elgg-page .nx-lobby .nx-quick a.elgg-button-submit{font-size:12px;padding-inline:4px;white-space:nowrap;width:100%}
+}
