@@ -24,3 +24,9 @@ Dùng Android SDK Platform 35, Build Tools 36.0.0 và JDK 25. Chạy PowerShell 
     ./build.ps1 -Sdk 'C:\duong-dan\android-sdk' -Jdk 'C:\duong-dan\jdk'
 
 APK được tạo ở build/GameMate.apk. Khóa ký thử nghiệm và mật khẩu nằm trong build/local.p12 và build/local.pass. Giữ riêng hai tệp để có thể cập nhật cùng chữ ký. Không chia sẻ thư mục build hay sử dụng khóa thử nghiệm cho phát hành chính thức.
+
+## GitHub Actions
+
+Chọn Actions → Build Android APK → Run workflow trên main. Mỗi lần cập nhật mã Android hoặc workflow trên main cũng tự chạy. Sau khi thành công, tải GameMate-apk ở mục Artifacts rồi giải nén lấy GameMate.apk.
+
+Bản thử nghiệm dùng khóa ký mới mỗi lần chạy. Nếu Android báo xung đột chữ ký, cần gỡ bản thử nghiệm cũ trước khi cài lại. Việc gỡ sẽ xóa dữ liệu ứng dụng trên thiết bị. Khóa trên máy cá nhân không được đưa lên GitHub.
