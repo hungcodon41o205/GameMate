@@ -173,3 +173,14 @@
 .gm-fit progress::-webkit-progress-bar{background:#2b3954}
 .gm-fit progress::-webkit-progress-value{background:linear-gradient(90deg,#705df6,#42e3ee)}
 @media(max-width:980px){.gm-fit{grid-template-columns:1fr;gap:10px;padding:14px}.elgg-page .gm-match>form select{width:100%}}
+
+@media(min-width:1024px){
+ .elgg-page .gm-clan .social-grid>.gm-rail+.chat-room{margin-top:0}
+ .elgg-page .gm-clan .chat-room>.gm-mobile-fold[open]::details-content{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+ .elgg-page .gm-clan .chat-room :is(.gm-silence,.gm-silence form,.lib-links){display:contents}
+ .elgg-page .gm-clan .chat-room .gm-mobile-fold :is(.arc-link,.gm-silence button,.lib-links a){
+   display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:13px;line-height:18px;
+   margin:0;padding:7px 9px;min-height:34px;border:1px solid #2c425a;border-radius:8px;background:#16273d;color:#c7edff
+ }
+ .elgg-page .gm-clan .chat-room .gm-mobile-fold :is(.arc-link,.gm-silence button,.lib-links a):hover{background:#21435d}
+}
