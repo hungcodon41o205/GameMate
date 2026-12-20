@@ -51,3 +51,24 @@
  .elgg-page .lfg-card{padding:14px}
  .elgg-page .gm-clan .chat-room .gm-tools{gap:4px}
 }
+
+@media(max-width:760px){
+ .elgg-page.elgg-page-default>.elgg-page-body,.elgg-page-default .elgg-page-section.elgg-page-body{padding:4px 0!important}
+ .elgg-page .elgg-layout-body:has(.gm-player-page) .elgg-menu-title-container{display:flex;align-items:center;justify-content:center;gap:6px}
+ .elgg-page .elgg-layout-body:has(.gm-player-page) .elgg-menu-title-container>ul{margin:0;width:auto}
+ .elgg-page .elgg-layout-body:has(.gm-player-page) h1.elgg-heading-main{display:none}
+ .elgg-page .gm-player-page .gm-alert-tabs{display:flex;overflow:auto;flex-wrap:nowrap;gap:6px}
+ .gm-player-page .gm-alert-tabs a{flex:none}
+ .elgg-page .gm-clan .chat-room>h3{display:none}
+ .elgg-page .gm-clan .chat-room>.gm-mobile-fold{margin:0 0 6px;background:none;border:none}
+ .elgg-page .gm-clan .chat-room>.gm-mobile-fold>summary{padding:5px;color:#9ccbe4;font-size:13px}
+ .elgg-page .gm-clan .chat-history{height:clamp(192px,calc(100dvh - 495px),430px);margin:0 0 8px}
+ .elgg-page .gm-clan .chat-bubble>small{display:inline-block;font-size:11px;margin:0 8px 0 0}
+ .elgg-page .gm-clan .chat-bubble .gm-msg-tools>summary{padding:0;line-height:20px}
+ .elgg-page .gm-clan .chat-bubble strong{font-size:13px;margin:0}
+ .gm-clan .gm-writing:empty{display:none}
+ .elgg-page .gm-clan .chat-room>form.elgg-form{margin:0;padding:0}
+ .elgg-page .nx-hero>div{padding:15px}
+ .elgg-page .nx-home .nx-hero{padding:0}
+ .elgg-page .nx-home .nx-hero small{display:none}
+}

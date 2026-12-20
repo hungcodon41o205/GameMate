@@ -60,12 +60,12 @@
 .dm-emoji{position:relative}
 .dm-emoji>div{position:absolute;bottom:46px;left:-36px;display:flex;gap:5px;padding:8px;border-radius:15px;background:#202d42;z-index:4}
 .dm-emoji summary::-webkit-details-marker{display:none}
-.elgg-page .social-chat .chat-room>form .elgg-form-body{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0;padding:0}
-.elgg-page .social-chat .chat-room>form .dm-tools{display:contents}
+.elgg-page :is(.social-chat,.gm-clan) .chat-room>form .elgg-form-body{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0;padding:0}
+.elgg-page :is(.social-chat,.gm-clan) .chat-room>form .dm-tools{display:contents}
 .dm-tools small:empty,.social-chat .gm-writing:empty{display:none}
 .dm-tools small:not(:empty),.dm-tools .gm-clear:not([hidden]){order:-1;flex:1 0 100%;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.elgg-page .social-chat .chat-room>form textarea[name=body]{flex:1;min-width:0;max-height:100px;min-height:40px;height:40px;box-sizing:border-box;border:0;border-radius:21px;background:#212f46;color:white;padding:10px 14px;resize:none;font:15px/20px "Segoe UI",sans-serif;margin:0}
-.elgg-page .social-chat .chat-room>form button[type=submit]{width:40px;height:40px;min-width:40px;padding:0;display:grid;place-items:center;font-size:17px;border:0;background:#107de2;color:white;border-radius:50%;box-shadow:none}
+.elgg-page :is(.social-chat,.gm-clan) .chat-room>form textarea[name=body]{flex:1;min-width:0;max-height:100px;min-height:40px;height:40px;box-sizing:border-box;border:0;border-radius:21px;background:#212f46;color:white;padding:10px 14px;resize:none;font:15px/20px "Segoe UI",sans-serif;margin:0}
+.elgg-page :is(.social-chat,.gm-clan) .chat-room>form button[type=submit]{width:40px;height:40px;min-width:40px;padding:0;display:grid;place-items:center;font-size:17px;border:0;background:#107de2;color:white;border-radius:50%;box-shadow:none}
 .elgg-page .social-chat .chat-history .chat-bubble{background:#243249;border-radius:18px 18px 18px 5px;line-height:1.4;color:#f4f7ff;max-width:82%;padding:8px 14px;box-sizing:border-box}
 .elgg-page .social-chat .chat-history .outgoing{background:#165cbb;border-radius:18px 18px 5px 18px}
 .social-chat .chat-bubble blockquote{border:0;border-left:3px solid #61e5eb;border-radius:7px;color:#cee5f9;margin:0 0 5px}

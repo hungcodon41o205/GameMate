@@ -32,3 +32,9 @@ if (pane && pane.dataset.archive==='0') {
     }
     setTimeout(refresh,5000);
 }
+
+const emojiPanel=document.querySelector('.gm-clan .dm-emoji');
+document.addEventListener('click',e=>{
+ if(emojiPanel && (!emojiPanel.contains(e.target)||e.target.closest('.gm-insert')))emojiPanel.open=false;
+ if(e.target.closest('.gm-answer')) e.target.closest('.gm-msg-tools')?.removeAttribute('open');
+});
