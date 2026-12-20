@@ -32,11 +32,14 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;36.0.0"
       - name: Set HTTPS endpoint
         env:
-          GAMEMATE_HOST: ${{ vars.GAMEMATE_HOST }}
+          GAMEMATE_HOST: ${{ vars.GAMEMATE_HOST || 'gamematevn.alwaysdata.net' }}
         run: |
           set -euo pipefail
           if [[ -n "$GAMEMATE_HOST" ]]; then
             [[ "$GAMEMATE_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*[.][a-zA-Z]{2,}$ ]] || exit 1
+            if [[ "$GAMEMATE_HOST" == *.alwaysdata.net ]]; then
+              python3 ../deploy/probe.py "$GAMEMATE_HOST"
+            fi
             sed -i 's|DEFAULT_SERVER=""|DEFAULT_SERVER="https://'"$GAMEMATE_HOST"'"|' src/MainActivity.java
             grep -F "https://$GAMEMATE_HOST" src/MainActivity.java
           fi

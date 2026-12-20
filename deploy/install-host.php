@@ -13,7 +13,7 @@ if (!filter_var($email,FILTER_VALIDATE_EMAIL)) throw new RuntimeException('Inval
 return [
     'displayname'=>'GameMate Admin', 'username'=>'gmadmin',
     'email'=>$email, 'password'=>requiredSetting('GM_ADMIN_PASSWORD'),
-    'dbhost'=>requiredSetting('GM_DB_HOST'), 'dbport'=>3306,
+    'dbhost'=>requiredSetting('GM_DB_HOST'), 'dbport'=>'3306',
     'dbuser'=>requiredSetting('GM_DB_USER'), 'dbpassword'=>requiredSetting('GM_DB_PASSWORD'),
     'dbname'=>requiredSetting('GM_DB_NAME'), 'dbprefix'=>'elgg_',
     'sitename'=>'GameMate', 'siteemail'=>$email,
