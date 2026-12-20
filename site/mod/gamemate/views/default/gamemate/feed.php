@@ -22,5 +22,5 @@ $action=['action'=>elgg_normalize_url('action/gamemate/feed')];
 ?>
 <div class="gm-engage">
 <?= elgg_view_form('gamemate/react',$action,compact('post','mine','counts')) ?>
-<?php if ($wire->access_id==ACCESS_PUBLIC): ?><details><summary>↗ Chia sẻ</summary><?= elgg_view_form('gamemate/share',$action,compact('post')) ?></details><?php endif ?>
+<?php if ($wire->access_id==ACCESS_PUBLIC): ?><details><summary><?= elgg_view_icon('share') ?> Chia sẻ</summary><?= elgg_view_form('gamemate/share',$action,compact('post')) ?></details><?php endif ?>
 </div>

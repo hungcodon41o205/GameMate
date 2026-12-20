@@ -1,0 +1,44 @@
+.gm-pop[hidden]{display:none}
+.gm-pop{position:fixed;z-index:9999;width:min(422px,calc(100vw - 16px));color:#dfe9fb;background:#131b2b;border:1px solid #334159;box-shadow:0 18px 55px #0009;border-radius:18px;overflow:hidden;box-sizing:border-box}
+.gm-pop>div{max-height:min(64dvh,570px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.gm-pop>div[aria-busy=true]{opacity:.7;padding:16px}
+.gm-pop>a{display:block;text-align:center;font-weight:600;padding:14px;color:#6ce9ff;border-top:1px solid #2a3548}
+.elgg-page .elgg-layout-body:has(.gm-inbox){background:transparent;padding:0}
+.gm-inbox{max-width:740px;box-sizing:border-box;margin:0 auto;padding:22px 26px 26px;border-radius:20px;border:1px solid #28354b;background:#121929;color:#dce5f6;font:14px/1.45 "Segoe UI",sans-serif}
+.gm-inbox .gm-inbox-head,.gm-inbox .gm-inbox-tabs{display:flex;align-items:center;gap:8px}
+.gm-inbox .gm-inbox-head{justify-content:space-between;margin-bottom:12px}
+.gm-inbox .gm-inbox-head h1{font-size:24px;font-weight:700;line-height:1.3;color:#fff;margin:0;padding:0;border:0}
+.gm-inbox .gm-inbox-head a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#212d43;color:#c3d3eb;font-size:17px}
+.gm-inbox form,.gm-inbox .elgg-form-body,.gm-inbox .elgg-field{margin:0!important;padding:0!important;border:none!important;background:none!important}
+.gm-inbox .gm-inbox-tabs{flex-wrap:wrap;border-bottom:1px solid #2a3549;padding-bottom:14px}
+.gm-inbox-tabs>a{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;font-weight:600;border-radius:24px;color:#b4c3dc;white-space:nowrap}
+.gm-inbox-tabs>a[aria-current],.gm-inbox-tabs>a:hover,.gm-inbox .gm-inbox-head a:hover{background:#164054;color:#72f2ff;text-decoration:none}
+.gm-inbox-tabs b{color:#77e8fa;font-size:12px}
+.gm-inbox .gm-inbox-tabs form{margin-left:auto!important;max-width:100%}
+.gm-inbox .gm-inbox-tabs select{width:fit-content;max-width:180px;border:1px solid #33435c;padding:7px 9px;border-radius:10px;background:#1a2538;color:#d4e2f5;font:13px/1.5 "Segoe UI",sans-serif;margin:0}
+.gm-inbox .gm-read{display:flex;justify-content:flex-end;margin:8px 0 0}
+.gm-inbox .gm-read button,.gm-inbox .gm-read .elgg-button{font:600 13px/1.5 "Segoe UI",sans-serif;background:transparent!important;border:none!important;box-shadow:none!important;color:#6ae2fa!important;text-shadow:none;height:auto;min-height:30px;padding:4px}
+.gm-inbox h2.gm-day{font:600 14px/1.5 "Segoe UI",sans-serif;color:#b1c0da;margin:16px 4px 8px}
+.gm-inbox .gm-read+.gm-day{margin-top:2px}
+.gm-inbox .elgg-form-gamemate-manage button.gm-notice,.gm-pop button.gm-notice{display:flex;gap:12px;align-items:center;height:auto;min-height:70px;border:0;background:transparent;padding:12px;font:14px/1.5 "Segoe UI",sans-serif;color:#c4d0e5;border-radius:12px;white-space:normal;margin:3px 0;text-align:left}
+.gm-inbox .gm-notice>span{min-width:0;overflow-wrap:anywhere}
+.gm-inbox button.gm-notice.fresh{background:#193148;color:#ecf6ff}
+.gm-inbox button.gm-notice:hover{background:#243551}
+.gm-inbox .gm-notice small,.gm-inbox .gm-notice small a{font-size:12px;color:#9cafca}
+.gm-inbox .gm-notice.fresh small{color:#65dbf4}
+.gm-zero{display:grid;justify-items:center;text-align:center;gap:8px;color:#aabbd6;padding:38px 8px}
+.gm-zero .elgg-icon{font-size:25px;color:#64dff7;margin-bottom:6px}
+.gm-zero strong{color:white;font-size:16px}
+.gm-pop .gm-inbox{background:transparent;border:0;padding:16px}
+.gm-pop .gm-inbox h1{font-size:21px}
+.gm-pop .gm-inbox-tabs select{max-width:148px}
+.gm-pop .gm-inbox-tabs a{padding:7px 9px;font-size:13px}
+.gm-engage summary .elgg-icon,.wm-tools button .elgg-icon,.lib-pick .elgg-icon,.cmd-fields button .elgg-icon,.lib-next .elgg-icon{margin-inline:2px 4px;color:inherit;vertical-align:middle}
+@media(max-width:600px){
+ .elgg-page .gm-inbox{padding:14px;border-radius:14px}
+ .gm-inbox .gm-inbox-tabs{gap:5px}
+ .gm-inbox .gm-inbox-tabs a{padding:7px 9px;font-size:13px}
+ .gm-inbox .gm-inbox-tabs select{max-width:138px}
+ .gm-inbox .gm-inbox-head h1{font-size:21px}
+ .elgg-page .gm-inbox .elgg-form-gamemate-manage button.gm-notice{padding:10px;gap:10px}
+}

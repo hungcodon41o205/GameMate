@@ -37,6 +37,10 @@ if ($tab==='schedule') {
     $clause=$kinds?' AND kind IN ('.implode(',',array_fill(0,count($kinds),'?')).')':'';
     $items=Hub::db()->fetchAllAssociative('SELECT * FROM '.Hub::table('alerts').' WHERE recipient=? '.$clause.($new?' AND seen=0':'').' ORDER BY id DESC LIMIT 13 OFFSET '.$offset,array_merge([$uid],$kinds));
     $more=count($items)>12;
+    echo '<section class="gm-inbox" aria-label="Thông báo">';
+    $day=null;
+    $tz=GameMate\Recruitment::zone();
+    $today=new DateTimeImmutable('today',$tz);
     echo elgg_view('gamemate/topics',compact('topic','uid','new'));
     foreach (array_slice($items,0,12) as $item) {
         $actor=get_user($item['actor']);
@@ -50,6 +54,12 @@ if ($tab==='schedule') {
                 $context=' · '.$esc($name).' · '.$esc(mb_strimwidth($discussion['body'],0,75,'…','UTF-8'));
             }
         }
+        $date=(new DateTimeImmutable('@'.$item['created_at']))->setTimezone($tz);
+        $group=$date >= $today?'Hôm nay':($date >= $today->modify('-1 day')?'Hôm qua':'Trước đó');
+        if ($group!==$day) {
+            echo '<h2 class="gm-day">'.$group.'</h2>';
+            $day=$group;
+        }
         $alert='<img class="nx-avatar" alt="" src="'.$esc($actor->getIconURL('small')).'"><span><strong>'.$esc($actor->getDisplayName()).'</strong> '.($labels[$item['kind']]??'có hoạt động mới').$context.'<small>'.elgg_view_friendly_time($item['created_at']).'</small></span>';
         echo elgg_view_form('gamemate/manage',[],['id'=>$item['id'],'seen'=>$item['seen'],'alert'=>$alert]);
     }
@@ -60,7 +70,10 @@ if ($tab==='schedule') {
         echo '<p class="gm-status">'.$score.'/100 · '.($reason ?: 'Đủ điều kiện tham gia').'</p>'.elgg_view('gamemate/post',['post'=>$post]);
     }
 }
-if (!$items && empty($events)) echo '<div class="gm-empty">Chưa có '.['alerts'=>'thông báo','schedule'=>'buổi chơi','suggestions'=>'đội phù hợp'][$tab].'. <a href="'.elgg_generate_url('gamemate:find').'">Tìm đồng đội →</a></div>';
+if ($tab==='alerts' && !$items) {
+    echo '<div class="gm-zero">'.elgg_view_icon('bell').'<strong>'.($new?'Bạn đã đọc hết thông báo':'Chưa có thông báo').'</strong><span>'.($topic?'Thử chọn loại hoạt động khác.':'Hoạt động mới sẽ xuất hiện ở đây.').'</span></div>';
+} elseif (!$items && empty($events)) echo '<div class="gm-empty">Chưa có '.['alerts'=>'thông báo','schedule'=>'buổi chơi','suggestions'=>'đội phù hợp'][$tab].'. <a href="'.elgg_generate_url('gamemate:find').'">Tìm đồng đội →</a></div>';
 if ($offset) echo '<a href="'.$url(max(0,$offset-12)).'">← Trang trước</a> ';
 if ($more) echo '<a href="'.$url($offset+12).'">Trang sau →</a>';
-echo elgg_view_page($title,['content'=>ob_get_clean(),'sidebar'=>false,'filter'=>false]);
+if ($tab==='alerts') echo '</section>';
+echo elgg_view_page($title,['title'=>$tab==='alerts'?false:$title,'content'=>ob_get_clean(),'sidebar'=>false,'filter'=>false]);

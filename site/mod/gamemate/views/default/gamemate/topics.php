@@ -8,13 +8,21 @@ $muted=explode(',',$p['muted']);
 $link=fn($k,$flag)=>htmlspecialchars(elgg_generate_url('gamemate:hub',['tab'=>'alerts','topic'=>$k,'only'=>$flag?'new':'all']));
 $count=Preferences::count($uid,$topic);
 ?>
-<section class="pf-topics">
-<div class="pf-head"><h2>Lọc theo hoạt động</h2><a href="<?= elgg_generate_url('gamemate:preferences') ?>">Trạng thái &amp; thông báo →</a></div>
-<nav><?php foreach ([''=>'Tất cả mục']+Preferences::TOPICS as $k=>$name): ?>
-<a href="<?= $link($k,$new) ?>" data-topic="<?= $k ?>" <?= $topic===$k?'aria-current="page"':'' ?>><?= $name ?><?= $k && in_array($k,$muted,true)?' · Im lặng':'' ?></a>
-<?php endforeach ?></nav>
-<?php if ($p['mode']==='busy'): ?><p>Không làm phiền đang bật. Số thông báo trên chuông đang ẩn.</p><?php endif ?>
-<div class="gm-alert-tabs"><a href="<?= $link($topic,false) ?>" class="<?= !$new?'active':'' ?>">Tất cả</a><a href="<?= $link($topic,true) ?>" class="<?= $new?'active':'' ?>">Chưa đọc · <?= $count ?></a>
-<?php if ($count) echo $topic?elgg_view_form('gamemate/preferences',[],compact('topic')):elgg_view_form('gamemate/hub',[],['op'=>'seen']); ?>
+<header class="gm-inbox-head">
+<h1>Thông báo</h1>
+<a href="<?= elgg_generate_url('gamemate:preferences') ?>" aria-label="Cài đặt thông báo" title="Cài đặt thông báo"><?= elgg_view_icon('cog') ?></a>
+</header>
+<div class="gm-inbox-tabs">
+<a href="<?= $link($topic,false) ?>" <?= !$new?'aria-current="page"':'' ?>>Tất cả</a>
+<a href="<?= $link($topic,true) ?>" <?= $new?'aria-current="page"':'' ?>>Chưa đọc <b><?= $count ?></b></a>
+<form method="get" action="<?= elgg_generate_url('gamemate:hub',['tab'=>'alerts']) ?>">
+<input type="hidden" name="only" value="<?= $new?'new':'all' ?>">
+<select name="topic" aria-label="Loại hoạt động">
+<?php foreach ([''=>'Mọi hoạt động']+Preferences::TOPICS as $k=>$name): ?>
+<option value="<?= $k ?>" <?= $topic===$k?'selected':'' ?>><?= $name ?><?= $k && in_array($k,$muted,true)?' · Im lặng':'' ?></option>
+<?php endforeach ?>
+</select><noscript><button>Lọc</button></noscript>
+</form>
 </div>
-</section>
+<?php if ($p['mode']==='busy'): ?><p>Không làm phiền đang bật. Số thông báo trên chuông đang ẩn.</p><?php endif ?>
+<?php if ($count): ?><div class="gm-read"><?= $topic?elgg_view_form('gamemate/preferences',[],compact('topic')):elgg_view_form('gamemate/hub',[],['op'=>'seen']) ?></div><?php endif ?>

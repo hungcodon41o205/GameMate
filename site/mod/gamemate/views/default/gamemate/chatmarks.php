@@ -14,5 +14,5 @@ $mine=isset($marks[$key][$uid]); ?>
 </div></details><?php endif ?>
 <?php if($marks): ?><details><summary>Ai đã thả?</summary>
 <?php foreach($marks as $key=>$people): ?><div class="rx-people"><?= ChatMarks::ICONS[$key] ?> <?= $e(implode(', ',$people)) ?></div><?php endforeach ?></details><?php endif ?>
-<a class="lib-pick" href="<?= $e(GameMate\Library::url($vars['scope'],0,'all','pick',$vars['id'])) ?>">↗ Chuyển tiếp / Ghim / Chưa đọc</a>
+<a class="lib-pick" href="<?= $e(GameMate\Library::url($vars['scope'],0,'all','pick',$vars['id'])) ?>"><?= elgg_view_icon('share') ?> Chuyển tiếp · <?= elgg_view_icon('thumbtack') ?> Ghim · <?= elgg_view_icon('envelope') ?> Chưa đọc</a>
 </div>

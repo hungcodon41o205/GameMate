@@ -51,7 +51,7 @@ if($can) $buttons+=($item['pinned']?['unpin'=>'Bỏ ghim']:['pin'=>'Ghim tin']);
 <?= GameMate\Media::show($scope==='clan'?'room':$scope,$id) ?>
 <p><?= nl2br($e($item['body'])) ?></p>
 <a class="arc-jump" href="<?= $e(Archive::jump($scope,$item)) ?>">Mở tin gốc ↗</a>
-<?php if(!$mid): ?><a class="lib-next" href="<?= $e(L::url($scope,$room,$channel,'pick',$id)) ?>">Chuyển tiếp →</a><?php endif ?>
+<?php if(!$mid): ?><a class="lib-next" href="<?= $e(L::url($scope,$room,$channel,'pick',$id)) ?>"><?= elgg_view_icon('share') ?> Chuyển tiếp</a><?php endif ?>
 <?= elgg_view_form('gamemate/library',[],['scope'=>$scope,'mid'=>$id,'buttons'=>$buttons]) ?>
 </section>
 <?php endforeach ?></div>

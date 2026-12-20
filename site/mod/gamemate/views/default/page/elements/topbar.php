@@ -1,5 +1,6 @@
 <?php
 elgg_require_css('gamemate/preferences');
+elgg_require_css('gamemate/notifications');
 $u = elgg_get_logged_in_user_entity();
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $hub = fn($tab)=>elgg_generate_url('gamemate:hub',['tab'=>$tab]);
@@ -19,7 +20,7 @@ elgg_import_esm('gamemate/pulse');
  <?php endforeach ?>
  </nav>
  <?php if ($u): ?>
- <a class="nx-icon" aria-label="Thông báo" href="<?= $hub('alerts') ?>"><?= elgg_view_icon('bell') ?><?php $n=GameMate\Hub::unread(); ?><b id="gm-count" <?= $n?"":"hidden" ?>><?= $n?:'' ?></b></a>
+ <a class="nx-icon" id="gm-bell" aria-label="Thông báo" href="<?= $hub('alerts') ?>"><?= elgg_view_icon('bell') ?><?php $n=GameMate\Hub::unread(); ?><b id="gm-count" <?= $n?"":"hidden" ?>><?= $n?:'' ?></b></a>
  <a class="nx-icon" aria-label="Tin nhắn" href="<?= elgg_generate_url('gamemate:chat') ?>"><?= elgg_view_icon('comment') ?></a>
  <a href="<?= elgg_generate_url('gamemate:add') ?>" class="nx-cta nx-post">＋ Đăng tin</a>
  <?php else: ?>

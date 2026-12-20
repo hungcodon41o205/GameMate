@@ -9,7 +9,7 @@ if ($user) {
     $name = rawurlencode($user->username);
     $personal = ['gamemate/chat'=>'Trò chuyện','gamemate/friends'=>'Bạn bè',"profile/$name"=>'Trang cá nhân','gamemate/profile'=>'Hồ sơ game',"messages/inbox/$name"=>'Hộp thư',"settings/user/$name"=>'Cài đặt'];
 }
-if ($path==='gamemate/friends' || str_starts_with($path,'gamemate/clan/') || $path==='gamemate/community' || $path==='gamemate/chat') return;
+if ($path==='gamemate/hub/alerts' || $path==='gamemate/friends' || str_starts_with($path,'gamemate/clan/') || $path==='gamemate/community' || $path==='gamemate/chat') return;
 if (in_array($area,['members','groups','discussion','activity','thewire','blog','file','bookmarks','search','pages'],true)) {
     $links = $community;
     $title = 'Cộng đồng';
