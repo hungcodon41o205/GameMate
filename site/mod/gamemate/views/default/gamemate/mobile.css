@@ -122,6 +122,14 @@
  .elgg-page .nx-box :is(h2,h3),.elgg-page .gm-card a{overflow-wrap:anywhere}
 }
 
+@media(min-width:761px){
+ .elgg-page .gm-clan>.gm-mobile-fold{margin:0 0 12px}
+ .elgg-page .gm-clan>.gm-mobile-fold>summary{display:list-item;cursor:pointer;background:#151f32;border:1px solid #2b405e;color:#bbd8f3;border-radius:9px;padding:10px 14px;font-size:14px;font-weight:600}
+ .elgg-page .gm-clan>.gm-mobile-fold[open]>summary{margin-bottom:10px}
+ .elgg-page .gm-clan>.gm-mobile-fold>summary:hover{color:#68f4ff;border-color:#367785}
+ .elgg-page .gm-clan .gm-writing:empty{display:none}
+ .elgg-page .gm-clan .chat-room>form.elgg-form{margin:0;padding:0}
+}
 /* Clan channels and match breakdown */
 @media(min-width:1024px){
  .elgg-page .gm-clan .social-grid:has(>.gm-rail){
@@ -139,7 +147,7 @@
  .elgg-page .gm-rail .gm-channels a.active{color:#7bf5ff;border-color:#225269;background:linear-gradient(110deg,#113449,#202943);box-shadow:inset 3px 0 #44e9f2}
  .elgg-page .gm-rail .gm-channels a[hidden]{display:none}
  .elgg-page .gm-clan .chat-room>h3{margin:0 0 12px;font-size:17px;color:#edf4ff;overflow-wrap:anywhere}
- .elgg-page .gm-clan .chat-history{height:clamp(300px,46dvh,620px)}
+ .elgg-page .gm-clan .chat-history{height:clamp(210px,calc(100dvh - 530px),700px)}
  .elgg-page .gm-clan .chat-room .gm-mobile-fold{overflow-wrap:anywhere}
  .elgg-page .gm-clan .lib-links{flex-wrap:wrap;gap:6px}
  .elgg-page .gm-clan #roster :is(form,.elgg-form-body){min-width:0;flex-wrap:wrap;gap:6px}

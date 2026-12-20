@@ -127,7 +127,8 @@ function foldMobile(nodes, title, expanded=false) {
  items[0].before(group);
  group.append(heading,...items);
  function syncFold(){
-   group.open=!phone.matches || expanded || items.some(n=>n.contains(document.activeElement));
+   const guildTools=group.parentElement.matches('.gm-clan');
+   group.open=(!phone.matches && !guildTools) || expanded || items.some(n=>n.contains(document.activeElement));
  }
  syncFold();
  phone.addEventListener('change',syncFold);
