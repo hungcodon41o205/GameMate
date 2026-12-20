@@ -11,13 +11,18 @@ final class WallMarks {
         return Social::url($entry['game'],['thread'=>$id,'focus'=>1]).'#'.($entry['parent']?'reply-'.$entry['id']:'thread-'.$id);
     }
 
-    public static function posts(string $game,string $filter,string $q,int $offset,int $focus): array {
+    public const TAGS=['ask'=>'Hỏi đáp','tactics'=>'Chiến thuật','team'=>'Tuyển đội','clip'=>'Highlight','fun'=>'Giải trí'];
+    public static function posts(string $game,string $filter,string $q,int $offset,int $focus,string $tag=''): array {
         $wall=Hub::table('wall');
         $marks=Hub::table('wall_marks');
         $uid=elgg_get_logged_in_user_guid();
         $sql="SELECT w.* FROM $wall w WHERE w.game=? AND w.parent IS NULL AND w.moderated=0";
         $args=[$game];
         if ($focus) return Hub::db()->fetchAllAssociative($sql.' AND w.id=?',[$game,$focus]);
+        if (isset(self::TAGS[$tag])) {
+            $sql.=" AND w.body LIKE ?";
+            $args[]='#'.$tag.' %';
+        }
         if (in_array($filter,['poll','event'],true)) {
             $sql.=' AND EXISTS(SELECT 1 FROM '.Hub::table('activities').' a WHERE a.entry=w.id AND a.mode=?)';
             $args[]=$filter;

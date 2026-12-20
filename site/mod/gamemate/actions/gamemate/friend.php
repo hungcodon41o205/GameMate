@@ -5,6 +5,9 @@ try {
     $target=(int)get_input('target');
     $op=Recruitment::input('op');
     Friends::change($target,$op);
+    if (in_array($op,['pin','unpin'],true)) {
+        return elgg_ok_response('', $op==='pin'?'Đã ghim bạn.':'Đã bỏ ghim.',elgg_generate_url('gamemate:friends',['tab'=>'friends']));
+    }
     $tab=match($op) {
         'invite'=>'sent','block'=>'blocked','decline'=>'received','accept'=>'friends',default=>'discover',
     };

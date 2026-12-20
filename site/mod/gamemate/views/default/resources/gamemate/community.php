@@ -25,8 +25,10 @@ $q=get_input('q');
 $q=is_string($q)?mb_substr(trim($q),0,100):'';
 $focus=get_input('focus')?(int)get_input('thread'):0;
 if ($focus) $offset=0;
-$params=compact('filter','q');
-$posts=WallMarks::posts($game,$filter,$q,$offset,$focus);
+$tag=get_input('tag','');
+if ($focus || !is_string($tag) || !isset(WallMarks::TAGS[$tag])) $tag='';
+$params=compact('filter','q','tag');
+$posts=WallMarks::posts($game,$filter,$q,$offset,$focus,$tag);
 $ids=array_map('intval',array_column(array_slice($posts,0,15),'id'));
 $activities=GameMate\Activity::load($ids);
 $comments=[];
@@ -66,11 +68,15 @@ ob_start();
 <details data-create="<?= $op ?>"><summary>＋ <?= $label ?></summary><?= elgg_view_form('gamemate/activity',[],compact('game','op')) ?></details>
 <?php endforeach ?>
 </div></section>
+<nav class="gm-tags" aria-label="Chủ đề cộng đồng">
+<?php foreach ([''=>'Mọi chủ đề']+WallMarks::TAGS as $code=>$name): ?>
+<a href="<?= $esc(Social::url($game,['tag'=>$code,'filter'=>$filter,'q'=>$q])) ?>" <?= $tag===$code?'aria-current="page"':'' ?>><?= $code?'# ':'' ?><?= $name ?></a>
+<?php endforeach ?></nav>
 <section class="nx-box wm-filter">
 <a class="arc-link" href="<?= GameMate\Forum::link('game',0,$game) ?>">Bình chọn cộng đồng ↗</a>
 <form method="get"><input type="hidden" name="game" value="<?= $esc($game) ?>"><input type="hidden" name="filter" value="<?= $filter ?>">
-<input type="search" name="q" maxlength="100" value="<?= $esc($q) ?>" placeholder="Tìm bài, bình luận…" aria-label="Tìm trong cộng đồng"><button>Tìm</button></form>
-<nav><?php foreach (WallMarks::FILTERS as $k=>$name): ?><a href="<?= $esc(Social::url($game,['filter'=>$k,'q'=>$q])) ?>" data-filter="<?= $k ?>" <?= !$focus && $filter===$k?'aria-current="page"':'' ?>><?= $name ?></a><?php endforeach ?></nav>
+<input type="hidden" name="tag" value="<?= $tag ?>"><input type="search" name="q" maxlength="100" value="<?= $esc($q) ?>" placeholder="Tìm bài, bình luận…" aria-label="Tìm trong cộng đồng"><button>Tìm</button></form>
+<nav><?php foreach (WallMarks::FILTERS as $k=>$name): ?><a href="<?= $esc(Social::url($game,['filter'=>$k,'q'=>$q,'tag'=>$tag])) ?>" data-filter="<?= $k ?>" <?= !$focus && $filter===$k?'aria-current="page"':'' ?>><?= $name ?></a><?php endforeach ?></nav>
 <?php if ($focus||$q!==''||!$posts): ?><a href="<?= Social::url($game) ?>">← Tất cả bài viết</a><?php endif ?>
 <?php if (!$posts): ?><p>Không có bài viết phù hợp.</p><?php endif ?>
 </section>
@@ -83,7 +89,12 @@ ob_start();
  <?= $person($entry['author']) ?> · <?= elgg_view_friendly_time($entry['created_at']) ?>
  <?php if ($clan): ?><a class="social-label" href="#clan-<?= (int)$entry['clan'] ?>"><?= $clan['recruiting']?'Tuyển thành viên':'Đã đóng tuyển' ?> · <?= $esc($clan['name']) ?> →</a><?php endif ?>
  <?php if (isset($activities[$id])): echo elgg_view('gamemate/activity',['activity'=>$activities[$id],'post'=>$entry]); else: ?>
- <p><?= Spaces::rich($entry['body']) ?></p>
+ <?php $body=$entry['body'];
+ if (preg_match('/^#([a-z]+) /',$body,$m) && isset(WallMarks::TAGS[$m[1]])):
+ $body=substr($body,strlen($m[0])); ?>
+ <a class="gm-chip" href="<?= $esc(Social::url($game,['tag'=>$m[1]])) ?>"># <?= WallMarks::TAGS[$m[1]] ?></a>
+ <?php endif ?>
+ <p><?= Spaces::rich($body) ?></p>
  <?php endif ?>
  <?php if (GameMate\Media::type('clip',$id)) echo GameMate\Media::show('clip',$id); ?>
  <?php if ($db->fetchOne('SELECT entry FROM '.Hub::table('cups').' WHERE entry=?',[$id])): ?><a class="sp-link" href="<?= elgg_generate_url('gamemate:arena',['tab'=>'cups','cup'=>$id]) ?>">Xem giải đấu →</a><?php endif ?>

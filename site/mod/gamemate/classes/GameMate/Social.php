@@ -59,6 +59,13 @@ final class Social {
                     if (!$parent) throw new \DomainException('Bài viết không còn tồn tại.');
                     $row['parent']=$id;
                 }
+                if ($op==='write') {
+                    $tag=Recruitment::input('tag');
+                    if (isset(WallMarks::TAGS[$tag])) {
+                        $row['body']="#$tag ".$text;
+                        if (mb_strlen($row['body'])>1500) throw new \DomainException('Bài quá dài khi thêm thẻ chủ đề.');
+                    }
+                }
                 $db->insert($wall,$row);
                 Spaces::mention($text,'tag_wall',(int)$db->lastInsertId());
                 if ($op==='reply') WallMarks::notifyFollowers($id,$uid);

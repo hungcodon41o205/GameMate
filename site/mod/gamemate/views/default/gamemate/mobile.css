@@ -184,3 +184,30 @@
  }
  .elgg-page .gm-clan .chat-room .gm-mobile-fold :is(.arc-link,.gm-silence button,.lib-links a):hover{background:#21435d}
 }
+
+/* Friends, topics, notification groups and reputation */
+.elgg-page .sq-friends .gm-game-head{grid-column:1/-1;margin:12px 0 0;font-size:17px;color:#94defb}
+.elgg-page .gm-sort,.elgg-page .gm-trust{display:block;font-size:13px;color:#aabbd4;line-height:1.5;margin:8px 0}
+.elgg-page .gm-star,.elgg-page .gm-rep b{color:#ffd176;font-size:14px}
+.elgg-page .sq-friends .gm-fav{font-size:13px;color:#ffd784}
+.elgg-page .sq-friends .elgg-form-body{flex-wrap:wrap;gap:7px}
+.elgg-page .sq-friends nav{row-gap:7px}
+.elgg-page .gm-tags{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.elgg-page .gm-tags a,.elgg-page .gm-chip{display:inline-flex;padding:7px 12px;border:1px solid #30435e;border-radius:18px;background:#161f30;color:#c9d9ef;font-size:13px;line-height:1.4}
+.elgg-page .gm-chip{margin:5px 0 5px 10px}
+.elgg-page .gm-tags a:hover,.elgg-page .gm-tags a[aria-current],.elgg-page .gm-chip{background:#103549;color:#7bfaff;border-color:#277484}
+.elgg-page select.gm-tag-select{width:auto;max-width:100%;font-size:14px;padding:8px 12px;background:#111a2b;color:#cae7ff;border:1px solid #344762;border-radius:9px;margin:0 0 10px}
+.elgg-page .gm-rep,.elgg-page .gm-bundle{background:linear-gradient(110deg,#122338,#181f32);border:1px solid #344965;border-radius:13px;margin:12px 0 16px;padding:16px;overflow-wrap:anywhere;font-size:14px;line-height:1.6;color:#c9d9ef}
+.elgg-page .gm-bundle>summary,.elgg-page .gm-rep summary{color:#a4e7ff;cursor:pointer}
+.elgg-page .gm-bundle>summary b,.elgg-page .gm-rep header span{display:inline-block;border-radius:18px;background:#123947;padding:3px 10px;font-size:12px;color:#70f2df}
+.elgg-page .gm-bundle[open]>summary{margin-bottom:12px}
+.elgg-page .gm-rep header{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.elgg-page .gm-rep header strong{font-size:17px;color:white}
+.elgg-page .gm-rep progress{display:block;width:100%;height:9px;accent-color:#49e3de;margin:10px 0}
+.elgg-page .gm-rep p,.elgg-page .gm-rep details{margin:6px 0;color:#b0c3db;font-size:13px}
+.elgg-page .gm-bundle .elgg-form-gamemate-hub :is(select,textarea){display:block;max-width:100%;margin-bottom:8px}
+@media(max-width:760px){
+ .elgg-page .gm-tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:5px}
+ .elgg-page .gm-tags a{white-space:nowrap;padding:7px 10px}
+ .elgg-page .gm-rep,.elgg-page .gm-bundle{padding:12px}
+}

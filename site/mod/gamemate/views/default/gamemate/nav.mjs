@@ -147,7 +147,7 @@ const community=document.querySelector('.social-grid main:has(.wm-filter)');
 if(community) {
  foldMobile(community.querySelectorAll(':scope > section:has(.act-launch)'), 'Viết bài, bình chọn hoặc tạo sự kiện');
  const options=community.querySelector('.wm-filter');
- foldMobile([options],'Tìm kiếm & lọc bài viết',!!options.querySelector('input[type=search]')?.value || !!location.search.match(/[?&]filter=/));
+ foldMobile([options],'Tìm kiếm & lọc bài viết',!!options.querySelector('input[type=search]')?.value || !!location.search.match(/[?&](filter|tag)=/));
 }
 foldMobile(document.querySelectorAll('.nx-stream > .nx-compose'),'Chia sẻ với cộng đồng');
 const picker=document.querySelector('.gm-editor .gm-games');

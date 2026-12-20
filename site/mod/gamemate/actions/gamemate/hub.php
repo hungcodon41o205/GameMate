@@ -28,6 +28,12 @@ if (get_input('op') !== 'rate' || !$post instanceof Post || Hub::end($post)>time
     !in_array($stars, ['1','2','3','4','5'], true) || !is_string($review) || mb_strlen($review)>300) {
     return elgg_error_response('Không thể đánh giá buổi chơi này.');
 }
+$feedback=get_input('feedback','');
+if (!is_string($feedback) || ($feedback!=='' && !isset(Hub::FEEDBACK[$feedback]))) {
+    return elgg_error_response('Nhận xét không hợp lệ.');
+}
+if ($feedback!=='') $review='['.Hub::FEEDBACK[$feedback].'] '.trim($review);
+if (mb_strlen($review)>300) return elgg_error_response('Vui lòng rút gọn nhận xét.');
 try {
     Hub::db()->insert(Hub::table('ratings'), [
         'author'=>$uid, 'target'=>$target, 'post_guid'=>$post->guid,

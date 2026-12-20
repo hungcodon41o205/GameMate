@@ -2,6 +2,12 @@
 <?php foreach ($vars['values'] as $key=>$value): ?>
 <input type="hidden" name="<?= htmlspecialchars($key) ?>" value="<?= htmlspecialchars((string)$value) ?>">
 <?php endforeach ?>
+<?php if ($vars['op']==='write'): ?>
+<select class="gm-tag-select" name="tag" aria-label="Thẻ chủ đề">
+<option value="">Chọn chủ đề (tùy chọn)</option>
+<?php foreach (GameMate\WallMarks::TAGS as $code=>$label): ?><option value="<?= $code ?>"># <?= $label ?></option><?php endforeach ?>
+</select>
+<?php endif ?>
 <?php $talk=in_array($vars['op'],['chat','clan_chat'],true); if ($talk): ?>
 <div class="gm-tools dm-tools">
 <input type="hidden" name="reply" value="0">

@@ -39,7 +39,16 @@ final class Friends {
             $table=_elgg_services()->db->prefix.'entities';
             $db->fetchFirstColumn("SELECT guid FROM $table WHERE guid IN (?,?) ORDER BY guid FOR UPDATE",[$uid,$target]);
             $state=self::status($me,$other);
+            if (in_array($op,['pin','unpin'],true)) {
+                if ($state!=='friends') throw new \DomainException('Chỉ ghim được bạn bè.');
+                if ($op==='pin' && !$me->hasRelationship($target,'gm_favorite')) {
+                    if (!$me->addRelationship($target,'gm_favorite')) throw new \DomainException('Không ghim được bạn.');
+                } elseif ($op==='unpin') $me->removeRelationship($target,'gm_favorite');
+                return;
+            }
             if ($op==='block'||$op==='remove') {
+                $me->removeRelationship($target,'gm_favorite');
+                $other->removeRelationship($uid,'gm_favorite');
                 $db->executeStatement('DELETE FROM '.Hub::table('invites').' WHERE (sender=? AND recipient=?) OR (recipient=? AND sender=?)',[$uid,$target,$uid,$target]);
             }
             if ($op==='block' && $state!=='blocked') {

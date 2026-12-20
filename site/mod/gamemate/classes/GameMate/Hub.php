@@ -41,17 +41,54 @@ final class Hub {
         if ($post->gm_state==='cancelled') return [];
         $uid = elgg_get_logged_in_user_guid();
         $ids = array_map('intval',array_column(Team::roster($post),'applicant_guid'));
-        if ($post->mine()) return $ids;
-        return in_array($uid,$ids,true) ? [(int)$post->owner_guid] : [];
+        $ids[]=(int)$post->owner_guid;
+        return in_array($uid,$ids,true) ? array_values(array_diff(array_unique($ids),[$uid])) : [];
     }
 
     public static function end(Post $p): int {
         return (int)$p->starts_at + 60 * ((int)$p->duration_minutes ?: 120);
     }
 
+    public const FEEDBACK=['punctual'=>'Đúng giờ','helpful'=>'Hỗ trợ tốt','friendly'=>'Thân thiện','late'=>'Đến muộn','absent'=>'Bỏ hẹn','conduct'=>'Thái độ chưa tốt'];
+
+    public static function reputation(int $uid): array {
+        $table=self::table('ratings');
+        $r=self::db()->fetchAssociative("SELECT COUNT(*) people,COALESCE(SUM(n),0) votes,
+            AVG(mean_stars) stars,COALESCE(SUM(mean_stars>=4),0) positive
+            FROM (SELECT author,COUNT(*) n,AVG(stars) mean_stars FROM $table WHERE target=? GROUP BY author) peers",[$uid]);
+        return self::standing((int)$r['people'],(int)$r['positive'],(float)$r['stars']) + ['votes'=>(int)$r['votes']];
+    }
+
+    public static function standing(int $people,int $positive,float $stars): array {
+        $percent=$people ? (int)round(100*$positive/$people) : 0;
+        $label=match(true) {
+            $people===0=>'Chưa có đánh giá',
+            $people<3=>'Đang tích lũy',
+            $positive/$people>=0.8 && $stars>=4=>'Đồng đội uy tín',
+            default=>'Đã được đánh giá',
+        };
+        return compact('people','percent','stars','label','positive');
+    }
+
+    // Keep each original action, unread state and destination in its own disclosure.
+    public static function bundles(array $items, \DateTimeZone $tz): array {
+        $groups=[];
+        foreach ($items as $row) {
+            $date=(new \DateTimeImmutable('@'.$row['created_at']))->setTimezone($tz)->format('Y-m-d');
+            $subject=match($row['kind']) {
+                'dm'=>(int)$row['actor'],
+                'reaction','comment','wall','wall_react','wall_watch','event_join','cup_join'=>(int)$row['context_id'],
+                default=>0,
+            };
+            $key=$subject ? implode(':',[$row['recipient'],$date,$row['kind'],$subject]) : 'single:'.$row['id'];
+            $groups[$key][]=$row;
+        }
+        return array_values($groups);
+    }
+
     public static function score(int $uid): string {
-        $r = self::db()->fetchAssociative('SELECT COUNT(*) n,AVG(stars) avg_score FROM '.self::table('ratings').' WHERE target=?',[$uid]);
-        return $r['n'] ? '★ '.number_format($r['avg_score'],1).' / 5 · '.$r['n'].' đánh giá' : 'Chưa có đánh giá';
+        $r=self::reputation($uid);
+        return $r['people'] ? '★ '.number_format($r['stars'],1).'/5 · '.$r['people'].' đồng đội · '.$r['label'] : $r['label'];
     }
 
     // Daily availability repeats on both sides of midnight. All times use UTC+7.

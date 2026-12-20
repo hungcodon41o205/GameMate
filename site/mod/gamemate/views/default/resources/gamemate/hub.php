@@ -27,6 +27,9 @@ if ($tab==='schedule') {
             }
         }
         echo '<p class="gm-status">'.$state.'</p>'.elgg_view('gamemate/post',['post'=>$post]);
+        if ($past && Hub::end($post)<=time() && Hub::candidates($post)) {
+            echo '<details class="gm-bundle"><summary>Đánh giá đồng đội sau trận</summary>'.elgg_view('gamemate/reviews',['post'=>$post]).'</details>';
+        }
     }
 } elseif ($tab==='alerts') {
     GameMate\Archive::dispatch();
@@ -42,7 +45,10 @@ if ($tab==='schedule') {
     $tz=GameMate\Recruitment::zone();
     $today=new DateTimeImmutable('today',$tz);
     echo elgg_view('gamemate/topics',compact('topic','uid','new'));
-    foreach (array_slice($items,0,12) as $item) {
+    foreach (Hub::bundles(array_slice($items,0,12),$tz) as $bundle) {
+        $lines=[];
+        $unread=0;
+        foreach ($bundle as $item) {
         $actor=get_user($item['actor']);
         if (!$actor) continue;
         $p=get_entity($item['post_guid']);
@@ -61,7 +67,21 @@ if ($tab==='schedule') {
             $day=$group;
         }
         $alert='<img class="nx-avatar" alt="" src="'.$esc($actor->getIconURL('small')).'"><span><strong>'.$esc($actor->getDisplayName()).'</strong> '.($labels[$item['kind']]??'có hoạt động mới').$context.'<small>'.elgg_view_friendly_time($item['created_at']).'</small></span>';
-        echo elgg_view_form('gamemate/manage',[],['id'=>$item['id'],'seen'=>$item['seen'],'alert'=>$alert]);
+        $unread+=empty($item['seen'])?1:0;
+        $lines[]=elgg_view_form('gamemate/manage',[],['id'=>$item['id'],'seen'=>$item['seen'],'alert'=>$alert]);
+        }
+        if (count($lines)>1) {
+            $item=$bundle[0];
+            $actor=get_user($item['actor']);
+            $name=match($item['kind']) {
+                'dm'=>'Tin nhắn · '.$esc($actor?->getDisplayName()??'Thành viên'),
+                'wall_react','reaction'=>'Cảm xúc trên cùng bài viết',
+                'cup_join','event_join'=>'Đăng ký cùng sự kiện',
+                default=>'Bình luận trên cùng bài viết',
+            };
+            echo '<details class="gm-bundle"><summary><strong>'.$name.'</strong> · '.count($lines).' hoạt động'.
+                ($unread?' <b>'.$unread.' chưa đọc</b>':'').'</summary>'.implode('',$lines).'</details>';
+        } else echo implode('',$lines);
     }
 } else {
     $games=GameMate\Profiles::games();
