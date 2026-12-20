@@ -90,9 +90,10 @@ ob_start();
  <?php if ($clan): ?><a class="social-label" href="#clan-<?= (int)$entry['clan'] ?>"><?= $clan['recruiting']?'Tuyển thành viên':'Đã đóng tuyển' ?> · <?= $esc($clan['name']) ?> →</a><?php endif ?>
  <?php if (isset($activities[$id])): echo elgg_view('gamemate/activity',['activity'=>$activities[$id],'post'=>$entry]); else: ?>
  <?php $body=$entry['body'];
- if (preg_match('/^#([a-z]+) /',$body,$m) && isset(WallMarks::TAGS[$m[1]])):
+ $code=preg_match('/^#([a-z]+) /i',$body,$m) ? strtolower($m[1]) : '';
+ if (isset(WallMarks::TAGS[$code])):
  $body=substr($body,strlen($m[0])); ?>
- <a class="gm-chip" href="<?= $esc(Social::url($game,['tag'=>$m[1]])) ?>"># <?= WallMarks::TAGS[$m[1]] ?></a>
+ <a class="gm-chip" href="<?= $esc(Social::url($game,['tag'=>$code])) ?>"># <?= WallMarks::TAGS[$code] ?></a>
  <?php endif ?>
  <p><?= Spaces::rich($body) ?></p>
  <?php endif ?>

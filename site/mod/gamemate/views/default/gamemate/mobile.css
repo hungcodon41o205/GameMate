@@ -211,3 +211,9 @@
  .elgg-page .gm-tags a{white-space:nowrap;padding:7px 10px}
  .elgg-page .gm-rep,.elgg-page .gm-bundle{padding:12px}
 }
+
+.elgg-page .elgg-form-gamemate-hub:has(select[name=feedback]) :is(select,textarea){box-sizing:border-box;width:100%;max-width:100%;padding:10px 12px;border-radius:9px}
+.elgg-page .elgg-form-gamemate-hub:has(select[name=feedback]) textarea{margin:10px 0;min-height:78px}
+.elgg-page .elgg-form-gamemate-hub:has(select[name=feedback]) small{display:block;color:#adc2de;line-height:1.5}
+.elgg-page .gm-bundle .nx-box{margin:10px 0 0;min-width:0}
+.elgg-page .gm-rep{box-sizing:border-box;max-width:100%}

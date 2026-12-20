@@ -147,7 +147,7 @@ const community=document.querySelector('.social-grid main:has(.wm-filter)');
 if(community) {
  foldMobile(community.querySelectorAll(':scope > section:has(.act-launch)'), 'Viết bài, bình chọn hoặc tạo sự kiện');
  const options=community.querySelector('.wm-filter');
- foldMobile([options],'Tìm kiếm & lọc bài viết',!!options.querySelector('input[type=search]')?.value || !!location.search.match(/[?&](filter|tag)=/));
+ foldMobile([options],'Tìm kiếm & lọc bài viết',!!options.querySelector('input[type=search]')?.value || !['','all',null].includes(new URLSearchParams(location.search).get('filter')));
 }
 foldMobile(document.querySelectorAll('.nx-stream > .nx-compose'),'Chia sẻ với cộng đồng');
 const picker=document.querySelector('.gm-editor .gm-games');
@@ -165,7 +165,7 @@ if(picker){
    select.onchange=()=>location.assign(select.value);
  }
 }
-for(const row of document.querySelectorAll('.sq-friends>nav,.gm-channels,.rw>nav,.ar>nav,.nx-section,.gm-games,.xp-games')){
+for(const row of document.querySelectorAll('.sq-friends>nav,.gm-channels,.rw>nav,.ar>nav,.nx-section,.gm-games,.xp-games,.gm-tags')){
  const active=row.querySelector('[aria-current=page],.on,.active');
  const reveal=()=>{
    if(!phone.matches || !active) return;

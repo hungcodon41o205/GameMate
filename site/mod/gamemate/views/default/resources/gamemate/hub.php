@@ -49,26 +49,26 @@ if ($tab==='schedule') {
         $lines=[];
         $unread=0;
         foreach ($bundle as $item) {
-        $actor=get_user($item['actor']);
-        if (!$actor) continue;
-        $p=get_entity($item['post_guid']);
-        $context=$p instanceof GameMate\Post?' · '.$esc($p->title):'';
-        if (in_array($item['kind'],['cup_join','cup_update','tag_wall','wall','wall_react','wall_watch','event_join','event_cancel','poll_end'],true)) {
-            $discussion=Hub::db()->fetchAssociative('SELECT game,body FROM '.Hub::table('wall').' WHERE id=? AND moderated=0 AND (parent IS NULL OR parent IN (SELECT id FROM '.Hub::table('wall').' WHERE moderated=0))',[$item['context_id']]);
-            if ($discussion) {
-                $name=GameMate\Profiles::games()[$discussion['game']]['name']??$discussion['game'];
-                $context=' · '.$esc($name).' · '.$esc(mb_strimwidth($discussion['body'],0,75,'…','UTF-8'));
+            $actor=get_user($item['actor']);
+            if (!$actor) continue;
+            $p=get_entity($item['post_guid']);
+            $context=$p instanceof GameMate\Post?' · '.$esc($p->title):'';
+            if (in_array($item['kind'],['cup_join','cup_update','tag_wall','wall','wall_react','wall_watch','event_join','event_cancel','poll_end'],true)) {
+                $discussion=Hub::db()->fetchAssociative('SELECT game,body FROM '.Hub::table('wall').' WHERE id=? AND moderated=0 AND (parent IS NULL OR parent IN (SELECT id FROM '.Hub::table('wall').' WHERE moderated=0))',[$item['context_id']]);
+                if ($discussion) {
+                    $name=GameMate\Profiles::games()[$discussion['game']]['name']??$discussion['game'];
+                    $context=' · '.$esc($name).' · '.$esc(mb_strimwidth($discussion['body'],0,75,'…','UTF-8'));
+                }
             }
-        }
-        $date=(new DateTimeImmutable('@'.$item['created_at']))->setTimezone($tz);
-        $group=$date >= $today?'Hôm nay':($date >= $today->modify('-1 day')?'Hôm qua':'Trước đó');
-        if ($group!==$day) {
-            echo '<h2 class="gm-day">'.$group.'</h2>';
-            $day=$group;
-        }
-        $alert='<img class="nx-avatar" alt="" src="'.$esc($actor->getIconURL('small')).'"><span><strong>'.$esc($actor->getDisplayName()).'</strong> '.($labels[$item['kind']]??'có hoạt động mới').$context.'<small>'.elgg_view_friendly_time($item['created_at']).'</small></span>';
-        $unread+=empty($item['seen'])?1:0;
-        $lines[]=elgg_view_form('gamemate/manage',[],['id'=>$item['id'],'seen'=>$item['seen'],'alert'=>$alert]);
+            $date=(new DateTimeImmutable('@'.$item['created_at']))->setTimezone($tz);
+            $group=$date >= $today?'Hôm nay':($date >= $today->modify('-1 day')?'Hôm qua':'Trước đó');
+            if ($group!==$day) {
+                echo '<h2 class="gm-day">'.$group.'</h2>';
+                $day=$group;
+            }
+            $alert='<img class="nx-avatar" alt="" src="'.$esc($actor->getIconURL('small')).'"><span><strong>'.$esc($actor->getDisplayName()).'</strong> '.($labels[$item['kind']]??'có hoạt động mới').$context.'<small>'.elgg_view_friendly_time($item['created_at']).'</small></span>';
+            $unread+=empty($item['seen'])?1:0;
+            $lines[]=elgg_view_form('gamemate/manage',[],['id'=>$item['id'],'seen'=>$item['seen'],'alert'=>$alert]);
         }
         if (count($lines)>1) {
             $item=$bundle[0];
