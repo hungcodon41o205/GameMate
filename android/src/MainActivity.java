@@ -14,7 +14,7 @@ public class MainActivity extends Activity {
     private static final String LOCAL="http://127.0.0.1:8087";
     private static final String DEFAULT_SERVER="";
     private WebView web;
-    private LinearLayout root;
+    private LinearLayout root, bar;
     private ProgressBar progress;
     private TextView status;
     private String origin;
@@ -98,6 +98,7 @@ public class MainActivity extends Activity {
             @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError err){
                 if(v!=web || !r.isForMainFrame())return;
                 status.setText("Không kết nối được "+origin+"\nKiểm tra máy chủ rồi chọn Tải lại hoặc đổi Máy chủ.");
+                bar.setVisibility(View.VISIBLE);
                 status.setVisibility(View.VISIBLE);
                 web.setVisibility(View.GONE);
             }
@@ -117,6 +118,7 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        bar.setVisibility(View.GONE);
         status.setVisibility(View.GONE);
         web.loadUrl(origin+"/gamemate/find");
     }
@@ -131,10 +133,10 @@ public class MainActivity extends Activity {
                 i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());
             return i;
         });
-        LinearLayout bar=new LinearLayout(this);
+        bar=new LinearLayout(this);
         root.addView(bar,new LinearLayout.LayoutParams(-1,-2));
         button(bar,"GameMate",v->{if(origin==null)configure();else connect(origin);});
-        button(bar,"Tải lại",v->{if(web==null)configure();else if(web.getVisibility()==View.GONE)connect(origin);else web.reload();});
+        button(bar,"Tải lại",v->{if(web==null)configure();else if(web.getVisibility()==View.GONE)connect(origin);else {bar.setVisibility(View.GONE);web.reload();}});
         button(bar,"Máy chủ",v->configure());
         progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
         root.addView(progress,new LinearLayout.LayoutParams(-1,dp(3)));
@@ -159,7 +161,8 @@ public class MainActivity extends Activity {
         picker=null;
     }
     @Override public void onBackPressed(){
-        if(web!=null && web.getVisibility()==View.VISIBLE && web.canGoBack())web.goBack();else super.onBackPressed();
+        if(web!=null && web.getVisibility()==View.VISIBLE && web.canGoBack())web.goBack();else if(bar.getVisibility()==View.GONE)bar.setVisibility(View.VISIBLE);
+        else super.onBackPressed();
     }
     @Override protected void onPause(){ CookieManager.getInstance().flush();if(web!=null)web.onPause();super.onPause(); }
     @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}

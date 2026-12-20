@@ -59,3 +59,17 @@ elgg_import_esm('gamemate/pulse');
   </section>
  </details>
 </div>
+
+<?php if ($u): ?>
+<nav class="gm-dock" aria-label="Điều hướng nhanh">
+<?php foreach ([
+ ['activity','home','Bảng tin'],
+ ['gamemate/community','users','Cộng đồng'],
+ ['gamemate/find','gamepad','Tìm đội'],
+ ['gamemate/chat?list=1','comment','Chat'],
+ ['profile/'.rawurlencode($u->username),'user','Cá nhân']
+] as [$to,$icon,$label]): ?>
+<a href="<?= $esc(elgg_normalize_url($to)) ?>" <?= $path==='/'.explode('?',$to)[0]?'aria-current="page"':'' ?>><?= elgg_view_icon($icon) ?><span><?= $label ?></span></a>
+<?php endforeach ?>
+</nav>
+<?php endif ?>

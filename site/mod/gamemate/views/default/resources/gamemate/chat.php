@@ -27,12 +27,13 @@ $ordered=array_unique(array_merge(array_keys($threads),array_keys($people)));
 $ordered=array_values(array_intersect($ordered,array_keys($people)));
 $peer=(int)get_input('peer');
 if ($peer && GameMate\Friends::blocked($uid,$peer)) throw new \Elgg\Exceptions\Http\GatekeeperException('Không thể trò chuyện với tài khoản này.');
-if (!isset($people[$peer])) $peer=$ordered[0]??0;
+if (get_input('list')==='1') $peer=0;
+elseif (!isset($people[$peer])) $peer=$ordered[0]??0;
 $esc=fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES,'UTF-8');
 $name=fn($id)=>$esc($aliases[$id]??$people[$id]->getDisplayName());
 ob_start();
 ?>
-<div class="social-chat">
+<div class="social-chat <?= $peer?'gm-open-room':'gm-contacts' ?>">
  <aside class="nx-box">
  <a class="nx-cta" href="<?= elgg_generate_url('gamemate:groups') ?>">Trò chuyện nhóm →</a>
  <?php $rooms=Hub::db()->fetchAllAssociative('SELECT c.id,c.name,c.game FROM '.Hub::table('clans').' c JOIN '.Hub::table('clan_members').' m ON m.clan=c.id WHERE m.player=? ORDER BY c.name',[$uid]); ?>
@@ -50,9 +51,11 @@ ob_start();
  </aside>
  <?php if ($peer): $user=$people[$peer]; ?>
  <section class="nx-box chat-room" data-draft="<?= $uid ?>:dm:<?= $peer ?>" data-peer-id="<?= $peer ?>">
- <div class="nx-title"><a href="<?= $esc($user->getURL()) ?>"><img class="nx-avatar" src="<?= $esc($user->getIconURL('small')) ?>" alt=""> <?= $name($peer) ?> <i class="gm-dot" data-label data-online="<?= $peer ?>">Đang kiểm tra…</i></a><span class="pf-note" hidden data-activity="<?= $peer ?>"></span>
+ <div class="nx-title"><a class="gm-back" aria-label="Danh sách trò chuyện" href="?list=1">←</a><a href="<?= $esc($user->getURL()) ?>"><img class="nx-avatar" src="<?= $esc($user->getIconURL('small')) ?>" alt=""> <?= $name($peer) ?> <i class="gm-dot" data-label data-online="<?= $peer ?>">Đang kiểm tra…</i></a><span class="pf-note" hidden data-activity="<?= $peer ?>"></span>
  <a href="<?= elgg_normalize_url('messages/inbox/'.elgg_get_logged_in_user_entity()->username) ?>">Hộp thư</a></div>
+ <details class="gm-room-tools"><summary>Công cụ trò chuyện</summary>
  <a class="arc-link" href="<?= GameMate\Forum::link('dm',$peer) ?>">Bình chọn</a><?= elgg_view('gamemate/silence',['scope'=>'dm','room'=>$peer]) ?><a class="arc-link" href="<?= htmlspecialchars(GameMate\Archive::link('dm',$peer)) ?>">Tìm tin</a><details><summary>Đặt biệt danh riêng</summary><?= Social::form('alias',['target'=>$peer],'Lưu','Để trống để xóa biệt danh',32) ?></details>
+ </details>
  <?php foreach ($threads[$peer]??[] as $pinned): if ($pinned->gm_pin): ?><a class="gm-bookmark" href="#msg-<?= $pinned->guid ?>">📌 <?= $esc(elgg_get_excerpt(strip_tags($pinned->description),55)) ?></a><?php break; endif; endforeach ?>
  <div class="chat-history"  aria-live="polite" data-empty="Chưa có tin nhắn. Gửi lời chào đến <?= $name($peer) ?>!">
  <?php $rx=GameMate\ChatMarks::batch('dm',$peer,'all',$threads[$peer]??[]);
