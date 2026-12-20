@@ -30,3 +30,9 @@ APK được tạo ở build/GameMate.apk. Khóa ký thử nghiệm và mật kh
 Chọn Actions → Build Android APK → Run workflow trên main. Mỗi lần cập nhật mã Android hoặc workflow trên main cũng tự chạy. Sau khi thành công, tải GameMate-apk ở mục Artifacts rồi giải nén lấy GameMate.apk.
 
 Bản thử nghiệm dùng khóa ký mới mỗi lần chạy. Nếu Android báo xung đột chữ ký, cần gỡ bản thử nghiệm cũ trước khi cài lại. Việc gỡ sẽ xóa dữ liệu ứng dụng trên thiết bị. Khóa trên máy cá nhân không được đưa lên GitHub.
+
+## Tải bản thử nghiệm công khai
+
+https://github.com/hungcodon41o205/GameMate/releases/latest/download/GameMate.apk
+
+Workflow trên main xuất bản APK lên Releases. Có thể đặt biến repository GAMEMATE_HOST thành tên miền HTTPS của máy chủ đã xác minh, không kèm giao thức hay đường dẫn, rồi chạy lại Build Android APK. Nếu chưa có tên miền, lần đầu mở ứng dụng sẽ yêu cầu chọn máy chủ.

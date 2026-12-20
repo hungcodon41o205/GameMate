@@ -12,6 +12,7 @@ import java.net.URI;
 
 public class MainActivity extends Activity {
     private static final String LOCAL="http://127.0.0.1:8087";
+    private static final String DEFAULT_SERVER="";
     private WebView web;
     private LinearLayout root;
     private ProgressBar progress;
@@ -49,7 +50,8 @@ public class MainActivity extends Activity {
     private void configure(){
         EditText field=new EditText(this);
         field.setSingleLine(true);
-        field.setText(origin);
+        field.setText(origin==null ? "" : origin);
+        field.setHint("https://...");
         field.setSelectAllOnFocus(true);
         AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Máy chủ GameMate")
             .setMessage("Nhập địa chỉ HTTPS của máy chủ bạn tin cậy. Khi dùng USB, chạy start.ps1 và adb reverse tcp:8087 tcp:8087 trên máy tính.")
@@ -131,8 +133,8 @@ public class MainActivity extends Activity {
         });
         LinearLayout bar=new LinearLayout(this);
         root.addView(bar,new LinearLayout.LayoutParams(-1,-2));
-        button(bar,"GameMate",v->connect(origin));
-        button(bar,"Tải lại",v->{if(web.getVisibility()==View.GONE)connect(origin);else web.reload();});
+        button(bar,"GameMate",v->{if(origin==null)configure();else connect(origin);});
+        button(bar,"Tải lại",v->{if(web==null)configure();else if(web.getVisibility()==View.GONE)connect(origin);else web.reload();});
         button(bar,"Máy chủ",v->configure());
         progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
         root.addView(progress,new LinearLayout.LayoutParams(-1,dp(3)));
@@ -142,7 +144,12 @@ public class MainActivity extends Activity {
         status.setPadding(dp(22),dp(36),dp(22),dp(20));
         root.addView(status);
         setContentView(root);
-        connect(getPreferences(MODE_PRIVATE).getString("origin",LOCAL));
+        String initial=normalize(getPreferences(MODE_PRIVATE).getString("origin",DEFAULT_SERVER));
+        if(initial==null){
+            progress.setVisibility(View.GONE);
+            status.setText("Chọn Máy chủ để kết nối với GameMate.");
+            configure();
+        } else connect(initial);
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
@@ -152,9 +159,9 @@ public class MainActivity extends Activity {
         picker=null;
     }
     @Override public void onBackPressed(){
-        if(web.getVisibility()==View.VISIBLE && web.canGoBack())web.goBack();else super.onBackPressed();
+        if(web!=null && web.getVisibility()==View.VISIBLE && web.canGoBack())web.goBack();else super.onBackPressed();
     }
-    @Override protected void onPause(){ CookieManager.getInstance().flush();web.onPause();super.onPause(); }
-    @Override protected void onResume(){super.onResume();web.onResume();}
-    @Override protected void onDestroy(){root.removeView(web);web.destroy();super.onDestroy();}
+    @Override protected void onPause(){ CookieManager.getInstance().flush();if(web!=null)web.onPause();super.onPause(); }
+    @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
+    @Override protected void onDestroy(){if(web!=null){root.removeView(web);web.destroy();}super.onDestroy();}
 }
