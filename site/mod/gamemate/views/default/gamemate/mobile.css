@@ -1,0 +1,53 @@
+.gm-game-select,.gm-mobile-fold>summary{display:none}
+@media(max-width:760px){
+ .elgg-page .elgg-page-body>.elgg-inner{padding:6px 10px!important}
+ .elgg-page .elgg-page-body .elgg-layout{margin:0!important;padding:0!important}
+ .elgg-page .elgg-layout-body:not(:has(.gm-open-room)){padding:8px 3px!important;background:transparent}
+ .elgg-page .elgg-layout-content{min-width:0}
+ .elgg-page .elgg-head h1,.elgg-page .elgg-layout-header h1{font-size:21px;line-height:1.25}
+ .elgg-page .elgg-layout-header{padding:6px 0 10px;margin:0 0 10px}
+ .elgg-page .nx-section,.elgg-page .gm-games,.elgg-page .xp-games{margin:0 0 8px;padding:4px 0}
+ .elgg-page :is(.sq-friends,.ar,.rw)>nav,.elgg-page .gm-clan .gm-channels{
+  display:flex!important;overflow-x:auto;flex-wrap:nowrap!important;gap:6px;justify-content:flex-start;margin:10px 0;padding:2px 0 6px;scrollbar-width:thin;scrollbar-color:#324461 transparent
+ }
+ .elgg-page :is(.sq-friends,.ar,.rw)>nav>a,.elgg-page .gm-clan .gm-channels>a{flex:0 0 auto;white-space:nowrap;min-height:38px;box-sizing:border-box;padding:9px 11px;font-size:13px;width:auto}
+ .elgg-page :is(.sq-friends,.pf,.rw,.ar)>header{padding:14px;gap:10px;border-radius:14px}
+ .elgg-page :is(.sq-friends,.pf,.rw,.ar)>header h1{font-size:21px;line-height:1.25;margin:0 0 4px}
+ .sq-friends>header .gm-label,.rw>header>div:first-child>small:first-child{display:none}
+ .elgg-page .sq-friends header form{display:flex;gap:8px;margin:0}
+ .elgg-page .sq-friends .pf-link{font-size:13px;margin:8px 0 0}
+ .elgg-page .rw-wallet{padding:8px 12px;display:flex;align-items:center;justify-content:space-between;width:100%;gap:5px}
+ .elgg-page .rw-wallet strong{font-size:16px}
+ .elgg-page .rw header>div:first-child{width:100%}
+ .elgg-page .rw-grid,.elgg-page .ar-grid,.elgg-page .sq-list{gap:10px}
+ .elgg-page .rw-grid article,.elgg-page .ar-box,.elgg-page .sq-list article{padding:14px}
+ .elgg-page .pf-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .elgg-page .pf-modes label{font-size:12px;margin:0;overflow-wrap:anywhere;min-width:0}
+ .elgg-page .pf nav{gap:6px;margin:10px 0}
+ .elgg-page .gm-game-select{width:100%;display:block;margin:10px 0 14px;background:#172235;color:#dcf9ff;border:1px solid #3e5877;border-radius:11px;padding:10px;font-size:15px}
+ .elgg-page .gm-game-select+.gm-games{display:none!important}
+ .elgg-page .gm-mobile-fold{margin:9px 0;background:#141e30;border:1px solid #2a3b55;border-radius:12px;min-width:0}
+ .elgg-page .gm-mobile-fold>summary{display:flex;align-items:center;justify-content:space-between;color:#d7eeff;font-size:14px;font-weight:600;padding:12px;cursor:pointer;gap:8px;line-height:1.4}
+ .gm-mobile-fold>summary::-webkit-details-marker{display:none}
+ .gm-mobile-fold>summary::after{content:'＋';color:#67e6ff;font-size:17px;line-height:1}
+ .gm-mobile-fold[open]>summary::after{content:'−'}
+ .elgg-page .gm-mobile-fold>.nx-box{border:none;margin:0;padding:12px;background:none}
+ .elgg-page .gm-mobile-fold>.gm-guild-nav{padding:0 10px}
+ .elgg-page .gm-mobile-fold[open]{padding-bottom:6px}
+ .elgg-page .gm-mobile-fold .act-launch{gap:6px}
+ .elgg-page .gm-clan .gm-mast{display:grid;grid-template-columns:44px minmax(0,1fr);padding:12px;gap:3px 10px;min-height:0;margin:10px 0}
+ .elgg-page .gm-clan .gm-mast img{width:44px;height:44px;grid-row:span 2}
+ .elgg-page .gm-clan .gm-mast h1{font-size:19px;line-height:1.25;margin:0}
+ .elgg-page .gm-clan .gm-mast a{font-size:12px;justify-self:start;padding:3px 8px;margin:0}
+ .elgg-page .gm-clan .chat-room{padding:9px;margin-top:6px}
+ .elgg-page .gm-clan .gm-channels{margin:0 0 6px}
+ .elgg-page .gm-clan .chat-room>h3{font-size:13px;margin:6px 0}
+ .elgg-page .gm-clan .chat-history{height:clamp(220px,38dvh,410px);padding:8px}
+ .elgg-page .gm-clan .chat-bubble{max-width:94%;flex-shrink:0;padding:10px}
+ .elgg-page .social-cover{min-height:110px;padding:14px;margin-bottom:10px}
+ .elgg-page .social-cover h1{font-size:22px;margin-bottom:10px}
+ .elgg-page .nx-home .nx-hero{min-height:125px;padding:16px;margin:10px 0}
+ .elgg-page .nx-home .nx-hero h1{font-size:19px;margin:6px 0}
+ .elgg-page .lfg-card{padding:14px}
+ .elgg-page .gm-clan .chat-room .gm-tools{gap:4px}
+}

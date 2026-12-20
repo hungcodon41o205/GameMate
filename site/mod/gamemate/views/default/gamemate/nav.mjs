@@ -29,11 +29,6 @@ if (filters) {
  sync(!phone.matches);
  phone.addEventListener('change', () => sync(!phone.matches));
 }
-for (const row of document.querySelectorAll('.xp-games,.nx-section,.gm-games')) {
- const selected = row.querySelector('[aria-current=page]');
- if (selected && phone.matches) row.scrollLeft = selected.getBoundingClientRect().left - row.getBoundingClientRect().left;
-}
-
 // Use the same server-side filters and signed forms in the panel and the inbox.
 document.addEventListener('change', event => {
  if (event.target.matches('.gm-inbox-tabs select')) event.target.form.requestSubmit();
@@ -119,4 +114,63 @@ if (bell) {
    }
  });
  window.addEventListener('resize',()=>{if(!panel.hidden)position();});
+}
+
+// Keep forms in the DOM when collapsing the mobile tools.
+function foldMobile(nodes, title, expanded=false) {
+ const items = Array.from(nodes).filter(Boolean);
+ if (!items.length) return;
+ const group=document.createElement('details');
+ group.className='gm-mobile-fold';
+ const heading=document.createElement('summary');
+ heading.textContent=title;
+ items[0].before(group);
+ group.append(heading,...items);
+ function syncFold(){
+   group.open=!phone.matches || expanded || items.some(n=>n.contains(document.activeElement));
+ }
+ syncFold();
+ phone.addEventListener('change',syncFold);
+}
+const clan=document.querySelector('.gm-clan');
+if (clan) {
+ foldMobile(clan.querySelectorAll(':scope > .gm-guild-nav,:scope > .arc-link,:scope > details,:scope > .iv-box'), 'Quân đoàn & sự kiện');
+ const room=clan.querySelector('.chat-room');
+ if(room) {
+   const actions=[];
+   for(let item=room.querySelector('h3')?.nextElementSibling;item && !item.matches('.gm-bookmark,.chat-history,a:not(.arc-link)');item=item.nextElementSibling) actions.push(item);
+   foldMobile(actions,'Công cụ kênh');
+ }
+}
+const community=document.querySelector('.social-grid main:has(.wm-filter)');
+if(community) {
+ foldMobile(community.querySelectorAll(':scope > section:has(.act-launch)'), 'Viết bài, bình chọn hoặc tạo sự kiện');
+ const options=community.querySelector('.wm-filter');
+ foldMobile([options],'Tìm kiếm & lọc bài viết',!!options.querySelector('input[type=search]')?.value || !!location.search.match(/[?&]filter=/));
+}
+foldMobile(document.querySelectorAll('.nx-stream > .nx-compose'),'Chia sẻ với cộng đồng');
+const picker=document.querySelector('.gm-editor .gm-games');
+if(picker){
+ const select=document.createElement('select');
+ select.className='gm-game-select';
+ select.setAttribute('aria-label','Chọn game để chỉnh hồ sơ');
+ for(const link of picker.querySelectorAll('a')){
+    const opt=new Option(link.textContent.trim(),link.href);
+    opt.selected=link.hasAttribute('aria-current');
+    select.add(opt);
+ }
+ if (select.length) {
+   picker.before(select);
+   select.onchange=()=>location.assign(select.value);
+ }
+}
+for(const row of document.querySelectorAll('.sq-friends>nav,.gm-channels,.rw>nav,.ar>nav,.nx-section,.gm-games,.xp-games')){
+ const active=row.querySelector('[aria-current=page],.on,.active');
+ const reveal=()=>{
+   if(!phone.matches || !active) return;
+   const delta=active.getBoundingClientRect().left-row.getBoundingClientRect().left;
+   row.scrollLeft+=delta-(row.clientWidth-active.offsetWidth)/2;
+ };
+ requestAnimationFrame(reveal);
+ phone.addEventListener('change',reveal);
 }

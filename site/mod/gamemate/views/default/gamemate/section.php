@@ -22,7 +22,7 @@ if (in_array($area,['members','groups','discussion','activity','thewire','blog',
     $links = ['gamemate/community'=>'Cộng đồng game','members'=>'Game thủ','gamemate/ranks'=>'Xếp hạng'];
     $title = 'Khám phá';
     $icon = 'trophy';
-} elseif ($user && $area==='gamemate' && $path!=='gamemate/find') {
+} elseif ($user && preg_match('~^gamemate/(teams|post|lobby|hub)(/|$)~',$path)) {
     $links = $teams;
     $title = 'Trung tâm đội';
     $icon = 'gamepad';
