@@ -29,16 +29,16 @@ tray.hidden=true;
 tray.setAttribute('role','toolbar');
 tray.setAttribute('aria-label','Chọn cảm xúc');
 document.body.append(tray);
-let anchor,hover,leave;
+let anchor,hover,leave,sticky=false;
 function close(){
  clearTimeout(hover);clearTimeout(leave);
  anchor?.setAttribute('aria-expanded','false');
- anchor=null;tray.hidden=true;tray.replaceChildren();
+ anchor=null;sticky=false;tray.hidden=true;tray.replaceChildren();
 }
-function show(trigger,choices,extra=false){
+function show(trigger,choices,extra=false,preview=false){
  if(!trigger?.isConnected || !choices.length)return;
  close();
- anchor=trigger;
+ anchor=trigger;sticky=!preview;
  trigger.setAttribute('aria-expanded','true');
  const box=trigger.closest('.chat-bubble');
  for(const original of choices){
@@ -58,14 +58,20 @@ function show(trigger,choices,extra=false){
    }
  }
  tray.hidden=false;
+ positionTray();
+}
+function positionTray(){
+ if(!anchor)return;
+ const trigger=anchor,box=trigger.closest('.chat-bubble');
  const r=trigger.getBoundingClientRect();
+ if(r.bottom<0 || r.top>=innerHeight || !trigger.isConnected){close();return}
  const edge=box?.querySelector('.gx-text')?.getBoundingClientRect() || r;
  const w=tray.offsetWidth,h=tray.offsetHeight;
  tray.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';
  tray.style.top=Math.max(6,Math.min(innerHeight-h-6,Math.min(edge.top,r.top)>h+10?Math.min(edge.top,r.top)-h-5:Math.max(edge.bottom,r.bottom)+5))+'px';
 }
 const chatChoices=box=>all(box,'.rx-options button[data-emoji]');
-const later=()=>{clearTimeout(hover);leave=setTimeout(close,330)};
+const later=()=>{clearTimeout(hover);if(!sticky)leave=setTimeout(close,330)};
 tray.onpointerenter=()=>clearTimeout(leave);
 tray.onpointerleave=e=>{if(e.pointerType==='mouse')later()};
 document.addEventListener('pointerdown',e=>{
@@ -83,12 +89,18 @@ document.addEventListener('keydown',e=>{
  }
 });
 window.addEventListener('resize',close);
-document.addEventListener('scroll',e=>{if(!tray.contains(e.target))close()},true);
+document.addEventListener('scroll',e=>{
+ if(!anchor || tray.contains(e.target))return;
+ if(sticky)positionTray();else close();
+},true);
+for(const event of ['wheel','touchmove'])document.addEventListener(event,e=>{
+ if(anchor&&!tray.contains(e.target))close();
+},{passive:true,capture:true});
 function hoverPicker(el,options){
  el.addEventListener('pointerenter',e=>{
-   if(e.pointerType!=='mouse')return;
+   if(e.pointerType!=='mouse'||sticky)return;
    clearTimeout(leave);clearTimeout(hover);
-   hover=setTimeout(()=>show(el,options()),230);
+   hover=setTimeout(()=>show(el,options(),false,true),230);
  });
  el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')later()});
 }
