@@ -21,8 +21,8 @@ $who=[];
 <a href="<?= htmlspecialchars($u->getURL()) ?>"><?= htmlspecialchars($u->getDisplayName()) ?> <?= $icons ?></a>
 <?php endforeach ?></details><?php endif ?>
 <?php if (!$entry['parent']): ?><div class="wm-tools">
-<?php foreach (['saved'=>['◇ Lưu bài','◆ Đã lưu'],'watch'=>['＋ Theo dõi','✓ Đang theo dõi']] as $kind=>$labels): $on=isset($marks[$kind]); ?>
-<button type="button" data-kind="<?= $kind ?>" aria-pressed="<?= $on?'true':'false' ?>"><?= $labels[(int)$on] ?></button>
+<?php foreach (['saved'=>['Lưu bài','Đã lưu'],'watch'=>['Theo dõi','Đang theo dõi']] as $kind=>$labels): $on=isset($marks[$kind]); ?>
+<button type="button" data-kind="<?= $kind ?>" aria-pressed="<?= $on?'true':'false' ?>"><?= elgg_view_icon($on?'check':($kind==='saved'?'bookmark':'bell')) ?> <?= $labels[(int)$on] ?></button>
 <?php endforeach ?>
 <button type="button" data-copy="<?= htmlspecialchars(WallMarks::url($entry)) ?>" aria-live="polite"><?= elgg_view_icon('link') ?> <span class="gm-copy-label">Sao chép liên kết</span></button>
 </div><?php endif ?>

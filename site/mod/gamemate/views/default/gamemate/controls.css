@@ -20,7 +20,7 @@
 .elgg-page .elgg-page-body :is(.elgg-button-action,.gm-filter-toggle,.gm-card-actions>a:not(.nx-cta),.gm-card-actions .nx-cta+.nx-cta,.sq-friends header button,.gm-contact-menu>summary,.gm-room-tools a,.gm-room-tools button,.arc-link,.sp-link,.ar-filter button,.pf-btn.alt,.gm-remove>summary,.gm-decision>summary,.elgg-form-gamemate-friend button:not(.nx-cta)){
  color:#d3e2f7;background:var(--gm-fill);border-color:#34445e
 }
-.elgg-page .elgg-page-body :is(.nx-cta,.elgg-button-submit,.pf-btn:not(.alt),.rw-btn):not(.chat-room button,.gm-card-actions .nx-cta+.nx-cta,.elgg-button-delete,.gm-notice){
+.elgg-page .elgg-page-body :is(.nx-cta,.elgg-button-submit,.pf-btn:not(.alt),.rw-btn):not(.chat-room button,.gm-card-actions .nx-cta+.nx-cta,.social-cover [href="#clans"],.elgg-button-delete,.gm-notice){
  background:var(--gm-action);color:#071f2a;border-color:transparent
 }
 .elgg-page .elgg-page-body :is(.elgg-button-delete,.gm-decision>summary,button[value="block"],button[value="remove"],button[value="decline"]):not(.chat-bubble *){
@@ -127,7 +127,6 @@
 .elgg-page .elgg-page-body .gm-comments:not([open]):has(>summary.gx-empty){display:none}
 .elgg-page .elgg-page-body .gm-comments[open]{padding-top:5px}
 .elgg-page .elgg-page-body .social-cover .nx-cta[href="#clans"]{background:#122339eb;border:1px solid #7798b3;color:#f0f7ff}
-.elgg-page .elgg-page-body .nx-quick>.elgg-button-action{display:none}
 .elgg-page .elgg-page-body .nx-quick .elgg-button-submit{min-width:108px}
 .elgg-page .sq-list article:has(.gm-contact-menu[open]),.elgg-page .social-entry:has(.gx-more[open]){position:relative;z-index:10;overflow:visible}
 .elgg-page .elgg-page-body .sq-list .gm-contact-menu[open]{width:auto}
@@ -145,9 +144,9 @@
  padding:7px 9px;font-size:12.5px;border:1px solid #2c3c55;color:#d5e2f5;background:#1a273c;justify-content:flex-start
 }
 .elgg-page .elgg-page-body #dm-tools .elgg-icon{color:#83d5ee;margin:0;font-size:13px}
-.elgg-page .elgg-page-body #dm-tools :is(details,.pf-note){grid-column:1/-1}
+.elgg-page .elgg-page-body #dm-tools :is(details[open],.pf-note){grid-column:1/-1}
 .elgg-page .elgg-page-body #dm-tools summary{font-size:13px;padding:9px;color:#b5d7ed;cursor:pointer}
-@media(min-width:761px){.elgg-page .elgg-page-body .nx-quick>.elgg-button-action{display:inline-flex}}
+
 @media(max-width:760px){
  .elgg-page .elgg-page-body .sq-list article{gap:4px;padding:12px}
  .elgg-page .elgg-page-body .sq-list .elgg-form-body>.nx-cta{padding-inline:16px}
@@ -155,4 +154,23 @@
  .elgg-page .elgg-page-body .social-cover{height:auto}
  .elgg-page .elgg-page-body .gm-card-actions>a:not(.gm-edit-action){flex:1 1 80px}
  .elgg-page .elgg-page-body .nx-quick :is(.gm-filter-toggle,.elgg-button-submit){padding-inline:14px}
+}
+
+.elgg-page .elgg-page-body #dm-tools details:not([open])>summary{
+ box-sizing:border-box;display:flex;align-items:center;gap:7px;height:100%;min-height:var(--gm-target);
+ margin:0;padding:7px 9px;font:600 12.5px/1.35 "Segoe UI",Roboto,sans-serif;
+ border:1px solid #2c3c55;border-radius:11px;background:#1a273c;color:#d5e2f5;list-style:none
+}
+.elgg-page .elgg-page-body #dm-tools details[open]>summary{font-weight:600}
+.elgg-page .elgg-page-body .gx-strip>.gx-more[open]>.wm-tools>button{display:flex;justify-content:flex-start;gap:10px;border:0;padding:8px 12px}
+.elgg-page .elgg-page-body .gx-strip>.gx-more[open]>.wm-tools>button .elgg-icon{width:16px;color:#84d7ed}
+.elgg-page .elgg-page-body .gx-strip>.gx-more[open]>.wm-tools>button:hover{background:#253650}
+.elgg-page .elgg-page-body .social-cover .nx-cta{gap:6px}
+.elgg-page .elgg-page-body .social-cover .nx-cta .elgg-icon{color:inherit;font-size:13px}
+@media(max-width:760px){
+ .elgg-page .elgg-page-body .nx-quick>.elgg-button.elgg-button-action{display:none}
+ .elgg-page .elgg-page-body .nx-quick .gm-filter-toggle{min-width:96px}
+ .elgg-page .elgg-page-body .nx-quick .elgg-button-submit{min-width:110px}
+ .elgg-page .elgg-page-body .social-cover .nx-cta{padding-inline:9px}
+ .elgg-page .elgg-page-body .social-cover .nx-cta[href="#clans"]{margin-inline-start:0}
 }
