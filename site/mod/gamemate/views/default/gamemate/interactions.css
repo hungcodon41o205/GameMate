@@ -138,3 +138,12 @@
 .elgg-page .sq-list .sq-person small{font-size:12px;margin-top:1px}
 .elgg-page .sq-list .gm-dot[data-label]{font-size:12px}
 .elgg-page .gm-contacts .nx-item,.elgg-page .gm-open-room aside .nx-item{border:0;border-radius:9px;margin-bottom:3px}
+
+@supports (field-sizing: content) {
+ .elgg-page :is(.social-chat,.gm-clan) .chat-room>form textarea[name=body][name] {
+   field-sizing:content;height:auto;max-height: min(28dvh,140px);overflow-y:auto;overflow-wrap:anywhere;
+ }
+}
+
+.elgg-page .sq-list .elgg-form-body summary[aria-label]{list-style:none}
+.elgg-page .sq-list .elgg-form-body button[name=op]{width:max-content;max-width:100%;white-space:normal}

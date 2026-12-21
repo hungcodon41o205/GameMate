@@ -54,9 +54,10 @@ function show(trigger,choices,extra=false){
  }
  tray.hidden=false;
  const r=trigger.getBoundingClientRect();
+ const edge=box?.querySelector('.gx-text')?.getBoundingClientRect() || r;
  const w=tray.offsetWidth,h=tray.offsetHeight;
  tray.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';
- tray.style.top=Math.max(6,Math.min(innerHeight-h-6,r.top>h+10?r.top-h-5:r.bottom+5))+'px';
+ tray.style.top=Math.max(6,Math.min(innerHeight-h-6,Math.min(edge.top,r.top)>h+10?Math.min(edge.top,r.top)-h-5:Math.max(edge.bottom,r.bottom)+5))+'px';
 }
 const chatChoices=box=>all(box,'.rx-options button[data-emoji]');
 const later=()=>{clearTimeout(hover);leave=setTimeout(close,330)};
@@ -146,7 +147,7 @@ window.addEventListener('load',()=>{
    const field=one(panel,':scope > form textarea,#latest input[name=body]');
    if(!field || panel.dataset.draft.split(':')[0]!==pending.user || Date.now()-pending.at>90000 || new URL(pending.url).origin!==location.origin)return;
    const next=(field.value?field.value+' ':'')+pending.url;
-   if(next.length>field.maxLength){window.prompt('Bản nháp đã đầy. Sao chép liên kết',pending.url);return}
+   if(field.maxLength>=0 && next.length>field.maxLength){window.prompt('Bản nháp đã đầy. Sao chép liên kết',pending.url);return}
    field.value=next;
    field.dispatchEvent(new Event('input',{bubbles:true}));
    field.focus();
