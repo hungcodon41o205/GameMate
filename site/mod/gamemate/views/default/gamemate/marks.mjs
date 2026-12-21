@@ -2,7 +2,7 @@ import Ajax from 'elgg/Ajax';
 const ajax=new Ajax(false);
 document.addEventListener('click',async event=>{
     const btn=event.target.closest('.wm button');
-    if(!btn)return;
+    if(!btn || (!btn.dataset.kind && !btn.dataset.copy))return;
     const wrap=btn.closest('.wm');
     if(btn.dataset.copy){
         try{
@@ -24,9 +24,9 @@ document.addEventListener('click',async event=>{
         tpl.innerHTML=html.trim();
         const fresh=tpl.content.querySelector('.wm');
         if(!fresh)return;
-        if(wrap.querySelector('details[open]'))fresh.querySelector('details')?.setAttribute('open','');
+        if(wrap.querySelector('.wm-who[open]'))fresh.querySelector('.wm-who')?.setAttribute('open','');
         wrap.replaceWith(fresh);
-        fresh.querySelector('[data-kind="'+kind+'"]')?.focus({preventScroll:true});
+        requestAnimationFrame(()=>fresh.querySelector('.gx-like')?.focus({preventScroll:true}));
         if(set==='no' && document.querySelector('.wm-filter [aria-current=page]')?.dataset.filter===kind){
             fresh.closest('article').remove();
             if(!document.querySelector('.social-entry'))location.reload();

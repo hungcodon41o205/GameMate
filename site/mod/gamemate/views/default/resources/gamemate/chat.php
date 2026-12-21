@@ -68,7 +68,7 @@ ob_start();
  <?php
  $out=(int)$message->fromId===$uid;
  $recalled=(bool)$message->gm_recalled;
- echo elgg_view('gamemate/bubble',[
+ echo elgg_view('gamemate/bubble',['sent'=>(int)$message->time_created,'sender'=>(int)$message->fromId,
  'rx'=>$rx[$message->guid]??[],'out'=>$out,'recalled'=>$recalled,'id'=>$message->guid,'room'=>0,'author'=>'','quote'=>$message->gm_quote,
  'text'=>html_entity_decode(strip_tags($message->description),ENT_QUOTES,'UTF-8'),'unread'=>!$out&&!$message->readYet,
  'edited'=>$message->gm_edited,'pin'=>!$recalled,'pinned'=>$message->gm_pin,'edit'=>$out&&!$recalled&&$message->gm_inbox,

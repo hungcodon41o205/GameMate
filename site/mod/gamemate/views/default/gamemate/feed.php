@@ -18,9 +18,12 @@ if (!elgg_is_logged_in()) {
     foreach ($counts as $symbol=>$n) echo $esc($symbol).' '.$n.' ';
     return;
 }
+echo elgg_view('gamemate/share_targets');
 $action=['action'=>elgg_normalize_url('action/gamemate/feed')];
 ?>
-<div class="gm-engage">
+<?php arsort($counts); ?>
+<?php if ($counts): ?><div class="gx-total"><?= $esc(implode('',array_slice(array_keys($counts),0,3))) ?> <?= array_sum($counts) ?></div><?php endif ?>
+<div class="gm-engage" data-share="<?= $esc($wire->getURL()) ?>" data-public="<?= (int)($wire->access_id==ACCESS_PUBLIC) ?>">
 <?= elgg_view_form('gamemate/react',$action,compact('post','mine','counts')) ?>
 <?php if ($wire->access_id==ACCESS_PUBLIC): ?><details><summary><?= elgg_view_icon('share') ?> Chia sẻ</summary><?= elgg_view_form('gamemate/share',$action,compact('post')) ?></details><?php endif ?>
 </div>

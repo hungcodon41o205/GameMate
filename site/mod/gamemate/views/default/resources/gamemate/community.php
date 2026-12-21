@@ -48,6 +48,7 @@ $person=static function($id) use($esc){
 };
 ob_start();
 ?>
+<?= elgg_view('gamemate/share_targets') ?>
 <nav class="xp-games" aria-label="Chọn cộng đồng game"><?php foreach ($games as $id=>$g): ?><a href="<?= Social::url($id) ?>" <?= $game===$id?'aria-current="page"':'' ?>><img width="32" height="32" src="<?= $esc(Social::icon($id)) ?>" alt=""><strong><?= $g['name'] ?></strong></a><?php endforeach ?></nav>
 <header data-game="<?= $game ?>" class="social-cover" style="background-image:linear-gradient(90deg,#090e1cef,transparent),url('<?= $esc(Social::cover($game)) ?>')">
  <h1><?= $games[$game]['name'] ?></h1>

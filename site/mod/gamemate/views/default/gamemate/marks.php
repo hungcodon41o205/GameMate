@@ -16,7 +16,7 @@ $who=[];
 <button type="button" data-kind="<?= $kind ?>" aria-pressed="<?= in_array($uid,$users,true)?'true':'false' ?>" title="<?= $label ?>" aria-label="<?= $label ?> · <?= count($users) ?>"><?= $emoji ?><?php if ($users): ?><b><?= count($users) ?></b><?php endif ?></button>
 <?php endforeach ?>
 </div>
-<?php if ($who): ?><details class="wm-who"><summary><?= count($who) ?> người đã thả cảm xúc</summary>
+<?php if ($who): ?><details class="wm-who"><summary><?php $tally=[]; foreach (WallMarks::ICONS as $k=>$ic) if (!empty($marks[$k])) $tally[$ic]=count($marks[$k]); arsort($tally); ?><?= implode('',array_slice(array_keys($tally),0,3)) ?> <?= count($who) ?> người đã thả cảm xúc</summary>
 <?php foreach ($who as $player=>$icons): $u=get_user($player); if (!$u) continue; ?>
 <a href="<?= htmlspecialchars($u->getURL()) ?>"><?= htmlspecialchars($u->getDisplayName()) ?> <?= $icons ?></a>
 <?php endforeach ?></details><?php endif ?>

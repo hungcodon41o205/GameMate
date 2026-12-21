@@ -10,7 +10,7 @@ try {
     if ($op!=='publish' && (!$original instanceof ElggWire || $original->reply)) throw new DomainException('Bài viết không khả dụng.');
     if ($op==='react') {
         $emoji=Recruitment::input('emoji');
-        if (!in_array($emoji,['🔥','❤️','😂','😮','👏',''],true)) throw new DomainException('Cảm xúc không hợp lệ.');
+        if (!in_array($emoji,['👍','🔥','❤️','😂','😮','👏',''],true)) throw new DomainException('Cảm xúc không hợp lệ.');
         $table=Hub::table('reactions');
         if (!$emoji) Hub::db()->delete($table,['post'=>$id,'player'=>$uid]);
         else Hub::db()->executeStatement("INSERT INTO $table(post,player,emoji) VALUES(?,?,?) ON DUPLICATE KEY UPDATE emoji=VALUES(emoji)",[$id,$uid,$emoji]);

@@ -1,0 +1,140 @@
+/* Shared dark surfaces and controls */
+.elgg-page{--gx-bg:#0b0e14;--gx-panel:#181d27;--gx-nav:#11151d;--gx-hover:#252c39;--gx-edge:#2b3241;--gx-ink:#f2f4f8;--gx-muted:#aab4c7;--gx-accent:#67e8f9;--gx-purple:#a78bfa;background:var(--gx-bg);color:var(--gx-ink);font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.elgg-page .elgg-page-topbar,.elgg-page .gm-dock{background:var(--gx-nav);border-color:var(--gx-edge)}
+.elgg-page .elgg-page-body :is(.nx-box,.gm-inbox,.sq-list article,.nx-section,.elgg-item-river,.gm-panel,.gm-bundle){background:var(--gx-panel);border:1px solid var(--gx-edge);border-radius:14px;box-shadow:none}
+.elgg-page .elgg-page-body :is(.nx-cta,.elgg-button-submit){background:#22d3ee;color:#061b26;border:0;border-radius:10px;box-shadow:none;text-shadow:none;font-weight:650}
+.elgg-page .elgg-page-body :is(.nx-cta,.elgg-button-submit):hover{background:#73eaf8}
+.elgg-page :is(.nx-box,.gm-inbox,.sq-friends,.gm-clan,.gm-engage) :is(a,button,summary):focus-visible,.gx-tray button:focus-visible{outline:2px solid #67e8f9;outline-offset:2px}
+.elgg-page .elgg-page-body :is(.nx-title h3,.nx-box h3,.elgg-heading-main){letter-spacing:0;text-transform:none;line-height:1.35}
+.elgg-page .elgg-page-body .gm-dot.active:before{background:#22c55e}
+.elgg-page .elgg-page-body .nx-item:hover,.elgg-page .sq-list article:hover{background:var(--gx-hover)}
+.elgg-page .elgg-page-body .sq-list{gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.elgg-page .elgg-page-body .sq-list article{padding:14px;gap:6px}
+.elgg-page .sq-list .sq-person img{width:44px;height:44px}
+.elgg-page .sq-list .gm-trust{margin:3px 0}
+.elgg-page .sq-list article .elgg-form-gamemate-friend{border:0;padding-top:6px}
+.elgg-page .elgg-page-body .sq-list .elgg-form-body :is(button,a,summary){font-size:13px;padding:8px 11px;line-height:1.4}
+.elgg-page .gm-inbox .gm-bundle{margin:6px 0;background:#131c29;border:0;padding:10px 12px}
+.elgg-page .gm-inbox .gm-bundle>summary{padding:5px 0}
+.elgg-page .gm-inbox .elgg-form-gamemate-manage{margin:3px 0;border:0}
+.elgg-page .gm-clan .gm-rail,.elgg-page .gm-clan #roster{background:#121722;border-color:var(--gx-edge)}
+.elgg-page .gm-clan #roster .gm-player{margin:0;padding:10px 0}
+.elgg-page .gm-clan #roster .gm-player details{margin:2px 0}
+.elgg-page .gm-clan #roster .gm-player summary{padding:4px 0}
+.elgg-page .gm-clan .chat-room>h3{font-size:16px;text-transform:none}
+.elgg-page .gm-clan .gm-rail .gm-channels a{padding:9px 10px}
+.elgg-page .gm-clan .gm-rail .gm-channels a.active{background:#183648;color:#7de9fc}
+.elgg-page .gm-clan .chat-room>.chat-history,.elgg-page .social-chat .chat-room>.chat-history{background:#10141e}
+.elgg-page .gm-clan .chat-room .chat-bubble,.elgg-page .social-chat .chat-room .chat-bubble{
+ position:relative;box-sizing:border-box;align-self:flex-start;flex:none;max-width:min(78%,760px);
+ width:fit-content;min-width:0;background:#242b38;color:#f2f4f8;box-shadow:none;
+ padding:9px 14px;border-radius:18px 18px 18px 5px;line-height:1.45;font-size:15px;overflow:visible;overflow-wrap:anywhere;text-align:left
+}
+.elgg-page :is(.gm-clan,.social-chat) .chat-room .chat-history .chat-bubble.outgoing{margin-left:auto;align-self:flex-end;background:#225bcb;border-radius:18px 18px 5px 18px}
+.elgg-page .chat-history .chat-bubble>.gx-text{white-space:pre-wrap;display:block}
+.elgg-page .chat-history .chat-bubble.gx-emoji:not(:has(img,blockquote)){font-size:34px;line-height:1.25;background:transparent;padding:4px 8px}
+.elgg-page .chat-history .chat-bubble.gx-emoji>strong{font-size:13px}
+.elgg-page .chat-history .chat-bubble.gx-chain{margin-top:-3px}
+.elgg-page .chat-history .chat-bubble.gx-chain>strong{display:none}
+.elgg-page .chat-history .chat-bubble>small{display:none;margin:4px 0 0;font-size:11px;color:#d3ddee;line-height:1.4}
+.elgg-page .chat-history .chat-bubble:is(.gx-time,:focus-within)>small,.elgg-page .chat-history .chat-bubble:last-child>small{display:block}
+.gx-date{width:100%;text-align:center;flex:none;margin:8px 0;color:#9eabc0;font-size:12px}
+.gx-date:before{content:attr(data-day)}
+.elgg-page .chat-history .chat-bubble>.gm-rx{margin:0;gap:4px}
+.elgg-page .chat-history .gm-rx>.gx-picker{display:none}
+.elgg-page .chat-history .gm-rx>button,.elgg-page .chat-history .gm-rx .gx-people>summary{margin-top:5px;border:1px solid #41516b;border-radius:18px;background:#141e2e;font-size:13px;padding:3px 8px;color:#d8eaff;line-height:1.4}
+.elgg-page .chat-history .gm-rx>button[aria-pressed=true]{border-color:#67e8f9}
+.elgg-page .chat-history .gm-rx .gx-people>summary{font-size:0}
+.gx-people>summary:before{content:'⋯';font-size:13px}
+.elgg-page .chat-history .gm-rx .rx-people{max-width:240px}
+.gx-actions{display:flex;position:absolute;left:100%;top:50%;transform:translateY(-50%);padding-left:4px;z-index:2}
+.outgoing>.gx-actions{left:auto;right:100%;padding:0 4px 0 0}
+.elgg-page .chat-history .chat-bubble .gx-actions button,.elgg-page .chat-history .chat-bubble>.gm-msg-tools>summary{
+ display:inline-grid;place-items:center;border:0;background:#1d2636;color:#bfcee3;border-radius:50%;width:32px;min-width:32px;height:32px;line-height:1;font-size:14px;padding:0;cursor:pointer
+}
+.elgg-page .chat-history .chat-bubble>.gm-msg-tools:not([open]){display:block;margin:0;padding:0;position:absolute;left:calc(100% + 68px);top:50%;transform:translateY(-50%);z-index:2}
+.elgg-page .chat-history .chat-bubble.outgoing>.gm-msg-tools:not([open]){left:auto;right:calc(100% + 68px)}
+.elgg-page .chat-history .chat-bubble>.gm-msg-tools[open]{display:block;font-size:14px;line-height:1.45;min-width:min(200px,49vw);margin:6px 0 0}
+.elgg-page .chat-history .chat-bubble:has(.gm-msg-tools[open]){max-width:94%;font-size:15px}
+.elgg-page .chat-history .chat-bubble .gx-actions button:hover,.elgg-page .chat-history .chat-bubble>.gm-msg-tools>summary:hover{background:#34465f;color:white}
+@media(hover:hover) and (min-width:761px){
+ .elgg-page :is(.social-chat,.gm-clan) .chat-history .chat-bubble{max-width:min(760px,calc(100% - 110px))}
+ .elgg-page .chat-history .chat-bubble:not(:hover,:focus-within) :is(.gx-actions,.gm-msg-tools:not([open])){opacity:0;pointer-events:none}
+ .elgg-page .chat-history .chat-bubble:hover>small{display:block}
+}
+@media(hover:none),(max-width:760px){
+ .elgg-page .chat-history .chat-bubble{touch-action:pan-y;user-select:none;-webkit-touch-callout:none}
+ .elgg-page .chat-history .chat-bubble>.gx-actions{display:none}
+ .elgg-page .chat-history .chat-bubble>.gm-msg-tools:not([open]){left:calc(100% + 4px)}
+ .elgg-page .chat-history .chat-bubble.outgoing>.gm-msg-tools:not([open]){right:calc(100% + 4px)}
+ .elgg-page .chat-history .chat-bubble>.gm-msg-tools:not([open])>summary{opacity:.62;background:none}
+ .elgg-page .chat-history .chat-bubble:not(.gx-time,:focus-within)>.gm-msg-tools:not([open]){opacity:0}
+ .elgg-page .chat-history .chat-bubble.gx-time>.gx-actions{display:flex;position:static;transform:none;margin:6px 0 0;padding:0}
+}
+
+/* Floating reactions and compact action rows */
+.gx-tray[hidden]{display:none!important}
+.gx-tray{position:fixed;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px;gap:2px;box-sizing:border-box;width:max-content;max-width:calc(100vw - 12px);border-radius:24px;border:1px solid #39465b;box-shadow:0 10px 36px #0008;background:#1c2331;z-index:5000}
+.gx-tray .gx-symbol,.gx-tray .gx-extra{font:23px/1.2 "Segoe UI Emoji",sans-serif;border:0;background:none;cursor:pointer;border-radius:20px;padding:5px;min-height:39px;min-width:35px;color:white}
+.gx-tray .gx-extra{font:600 13px "Segoe UI",sans-serif;background:#2b3950;padding:8px 14px}
+.gx-tray button[aria-pressed=true],.gx-tray button:hover{background:#364c69}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.gx-tray .gx-symbol:hover{transform:translateY(-4px) scale(1.2)}}
+.elgg-page .gm-engage.gx-ready,.elgg-page .wm.gx-ready{display:block;margin:10px 0 0;padding:0;max-width:100%;border:none}
+.elgg-page .gx-ready>.wm-bar,.elgg-page .gm-engage.gx-ready>form{display:none}
+.elgg-page .gx-strip{display:flex;align-items:center;gap:5px;padding:5px 0;border-top:1px solid #30394b}
+.elgg-page .gx-strip>.gx-pair{display:flex;align-items:center;justify-content:center;flex:1}
+.elgg-page .gx-strip>button{flex:1}
+.elgg-page .gx-strip :is(.gx-like,.gx-choose,.gx-comment,.gx-forward),.elgg-page .gx-strip>.gx-more>summary{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;font:600 14px/1.3 "Segoe UI",Roboto,sans-serif;
+ background:transparent;color:#c1cde0;border:0;padding:7px;cursor:pointer;min-height:38px;min-width:0;
+ border-radius:9px;margin:0;white-space:nowrap;box-sizing:border-box
+}
+.elgg-page .gx-strip .gx-choose{font-size:18px;min-width:28px;padding:3px}
+.elgg-page .gx-strip .gx-like[aria-pressed=true]{color:#78eafa}
+.elgg-page .gx-strip :is(.gx-pair,button,summary):hover{background:#263448;border-radius:10px;color:white}
+.gx-strip svg,.gx-share svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.elgg-page .gx-strip>.gx-more{position:relative;flex:none;margin:0;padding:0;border:0}
+.elgg-page .gx-strip>.gx-more[open]>:is(.wm-tools,details){position:absolute;right:0;top:100%;z-index:15;display:grid;gap:5px;width:min(260px,72vw);padding:12px;background:#192437;border-radius:12px;border:1px solid #34425a;box-shadow:0 10px 25px #0006;margin:0}
+.elgg-page .gx-strip>.gx-more details form{position:static;max-width:100%;box-sizing:border-box}
+.elgg-page .gx-ready .wm-who summary,.gx-total{font-size:13px;color:#b2bfd3;margin:7px 0;cursor:pointer}
+.elgg-page .social-reply .gx-strip{border:0;padding:0;justify-content:flex-start}
+.elgg-page .social-reply .gx-pair{flex:none}
+.elgg-page .social-reply,.elgg-page .gm-comment{margin:10px 0 8px 13px;border:0;border-left:2px solid #3a526e;background:#131b29;padding:10px 14px;border-radius:0 12px 12px 0}
+.elgg-page .gm-comments>summary{font-size:13px;color:#a6bad3;padding:6px 0}
+.elgg-page .gm-comments:not([open])>summary.gx-empty{display:none}
+.gx-share{padding:20px;width:min(390px,90vw);max-height:75dvh;background:#161e2c;color:#f2f6ff;border:1px solid #37475d;border-radius:18px;box-sizing:border-box;font:15px/1.5 "Segoe UI",sans-serif}
+.gx-share::backdrop{background:#020611aa}
+.gx-share strong{font-size:19px}
+.gx-share p,.gx-share small{color:#acbdd6;font-size:13px}
+.gx-share button{cursor:pointer;display:flex;align-items:center;gap:10px;margin:8px 0 0;border-radius:10px;border:none;padding:12px;background:#23324a;color:white;width:100%;overflow-wrap:anywhere}
+.gx-share button:hover{background:#29445e}
+.gx-share .gx-copy{color:#83edff;margin:16px 0}
+.gx-share .gx-close{float:right;width:32px;height:32px;justify-content:center;padding:0;font-size:21px;margin:0}
+@media(max-width:600px){
+ .elgg-page .gx-strip{gap:1px;justify-content:space-between}
+ .elgg-page .gx-strip :is(.gx-like,.gx-comment,.gx-forward,.gx-choose),.elgg-page .gx-strip>.gx-more>summary{font-size:12px;padding:4px 3px;gap:4px;min-height:39px}
+ .elgg-page .gx-strip .gx-choose{min-width:23px;font-size:17px}
+ .elgg-page .gx-strip .gx-more>summary{width:30px}
+ .elgg-page .gx-strip svg{width:15px;height:15px}
+ .elgg-page .social-reply,.elgg-page .gm-comment{margin-left:4px;padding:9px}
+ .elgg-page .gm-inbox .gm-bundle{padding:8px}
+ .elgg-page .sq-list .sq-person img{height:42px;width:42px}
+}
+@media(max-width:370px){.elgg-page .gx-strip svg{display:none}}
+
+.elgg-page #roster .gm-player{position:relative}
+.elgg-page #roster .gm-player:has(.gx-member)>a{display:flex;align-items:center;min-height:32px;gap:5px;padding-right:36px}
+.elgg-page #roster .gm-player .gx-member>summary{list-style:none;position:absolute;right:0;top:10px;display:grid;place-items:center;font-size:0;width:32px;height:32px;color:#a4bad5;border-radius:9px;cursor:pointer}
+.elgg-page #roster .gm-player .gx-member>summary .elgg-icon{font-size:15px}
+.elgg-page #roster .gx-member[open]>summary,.elgg-page #roster .gm-player .gx-member>summary:hover{background:#263850;color:#73ebff}
+.elgg-page #roster .gx-member[open]{padding:10px;background:#192434;border-radius:10px}
+.elgg-page #roster .gx-member details:last-child summary,.elgg-page .sq-list button[value=block]{color:#ff9caa}
+:is(.elgg-page,.gm-pop) .gm-inbox .elgg-form-gamemate-manage button.gm-notice{min-height:62px;border:0;box-shadow:none;padding:10px;gap:10px;background:none}
+:is(.elgg-page,.gm-pop) .gm-inbox .elgg-form-gamemate-manage button.gm-notice.fresh{background:#162f43;color:#eefaff}
+:is(.elgg-page,.gm-pop) .gm-inbox .elgg-form-gamemate-manage button.gm-notice:hover{background:#263449}
+:is(.elgg-page,.gm-pop) .gm-notice .nx-avatar{width:38px;height:38px;border:0}
+.elgg-page .gm-inbox .gm-day{font-size:13px;color:#9eafc6;letter-spacing:.02em;margin:14px 0 5px}
+.elgg-page .sq-list .sq-person{gap:10px}
+.elgg-page .sq-list .sq-person small{font-size:12px;margin-top:1px}
+.elgg-page .sq-list .gm-dot[data-label]{font-size:12px}
+.elgg-page .gm-contacts .nx-item,.elgg-page .gm-open-room aside .nx-item{border:0;border-radius:9px;margin-bottom:3px}

@@ -73,7 +73,7 @@ ob_start();
 <div class="chat-history" aria-live="polite" data-archive="<?= $before ?>" data-empty="Chưa có tin nhắn. Hãy chào cả đội!">
 <?php if ($older): ?><a href="?channel=<?= $channel ?>&amp;before=<?= (int)$rows[0]['id'] ?>">Xem tin cũ hơn</a><?php endif ?>
 <?php foreach ($rows as $row): $author=get_user((int)$row['author']); ?>
-<?php echo elgg_view('gamemate/bubble',[
+<?php echo elgg_view('gamemate/bubble',['sent'=>(int)$row['created_at'],'sender'=>(int)$row['author'],
 'rx'=>$rx[$row['id']]??[],'id'=>(int)$row['id'],'room'=>$id,'out'=>$uid==(int)$row['author'],'author'=>$aliases[$row['author']]??$author?->getDisplayName()??'Thành viên',
 'text'=>$row['body'],'quote'=>$row['quote'],'unread'=>false,'recalled'=>$row['recalled'],'edited'=>$row['edited'],
 'writable'=>$writable,'pin'=>$manager&&!$row['recalled'],'pinned'=>$row['pinned'],'edit'=>$writable && $uid==(int)$row['author']&&!$row['recalled'],
@@ -100,9 +100,10 @@ ob_start();
 <?php foreach(GameMate\Forum::roles($id,$player) as $role): [$icon,$color]=GameMate\Guild::BADGES[$role['badge']]; ?><small style="color:<?= $color ?>"><?= $icon ?> <?= $esc($role['label']) ?></small><?php endforeach ?>
 <?php $deputy=in_array($player,$deputies,true); if ($deputy): ?><small> · Phó đoàn</small><?php endif ?>
 <?php if ($owner===$uid && $player!==$owner): ?>
+<details class="gx-member"><summary aria-label="Quản lý <?= $esc($u->getDisplayName()) ?>"><?= elgg_view_icon('cog') ?> Quản lý</summary>
 <?= Social::form('tier',$args+['player'=>$player,'current'=>$tier],'Lưu') ?>
 <details><summary>Phân quyền</summary><?= Social::form($deputy?'demote':'promote',$args+['player'=>$player],$deputy?'Gỡ quyền phó đoàn':'Bổ nhiệm phó đoàn') ?></details>
-<details><summary>Mời ra khỏi quân đoàn</summary><?= Social::form('kick',$args+['player'=>$player],'Xác nhận mời ra') ?></details>
+<details><summary>Mời ra khỏi quân đoàn</summary><?= Social::form('kick',$args+['player'=>$player],'Xác nhận mời ra') ?></details></details>
 <?php endif ?>
 </div>
 <?php endforeach; endforeach ?>

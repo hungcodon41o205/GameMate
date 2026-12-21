@@ -25,7 +25,7 @@ if (pane && form) {
         if (!e.target.matches('.gm-answer')) return;
         const message=e.target.closest('.chat-bubble');
         form.elements.reply.value=message.dataset.mid;
-        cancel.textContent='×  '+message.querySelector('span').textContent.slice(0,50);
+        cancel.textContent='×  '+message.querySelector('.gx-text').textContent.slice(0,50);
         cancel.hidden=false;
         field.focus();
     });
