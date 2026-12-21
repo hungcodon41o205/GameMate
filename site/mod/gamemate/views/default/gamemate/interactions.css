@@ -147,3 +147,12 @@
 
 .elgg-page .sq-list .elgg-form-body summary[aria-label]{list-style:none}
 .elgg-page .sq-list .elgg-form-body button[name=op]{width:max-content;max-width:100%;white-space:normal}
+
+@media(max-width:767px){
+ .elgg-page .elgg-layout-body:has(.gm-player-page) .elgg-layout-header .elgg-menu-title-container{
+   flex-flow:row wrap;gap:8px;width:100%;justify-content:center
+ }
+ .elgg-page .elgg-layout-body:has(.gm-player-page) .elgg-layout-header .elgg-menu-title-container>ul{
+   flex:0 1 auto;min-width:0;width:fit-content;margin:0
+ }
+}
