@@ -35,7 +35,7 @@ $rows=$db->fetchAllAssociative("SELECT * FROM $chat WHERE room=? AND (?=0 OR id<
 <section class="nx-box sp-room" data-draft="<?= $uid ?>:group:<?= $id ?>" <?= $at?"":"data-group=\"$id\"" ?> data-last="<?= $rows[0]['id']??0 ?>">
 <small>TRÒ CHUYỆN NHÓM · <?= count($ids) ?> THÀNH VIÊN</small>
 <h2><?= $esc($rooms[$id]['name']) ?></h2>
-<a class="arc-link" href="<?= GameMate\Forum::link('group',$id) ?>">Bình chọn</a><?= elgg_view('gamemate/silence',['scope'=>'group','room'=>$id]) ?><a class="arc-link" href="<?= htmlspecialchars(GameMate\Archive::link('group',$id)) ?>">Tìm tin</a><?php if($at): ?><a href="?room=<?= $id ?>">Về tin mới nhất</a><?php endif ?><div class="sp-log" role="log">
+<div class="gm-group-options"><a class="arc-link" href="<?= GameMate\Forum::link('group',$id) ?>">Bình chọn</a><?= elgg_view('gamemate/silence',['scope'=>'group','room'=>$id]) ?><a class="arc-link" href="<?= htmlspecialchars(GameMate\Archive::link('group',$id)) ?>">Tìm tin</a><?php if($at): ?><a href="?room=<?= $id ?>">Về tin mới nhất</a><?php endif ?></div><div class="sp-log" role="log">
 <?= elgg_view('gamemate/group-log',compact('rows')) ?></div>
 <?= elgg_view('gamemate/taglist',compact('ids')) ?>
 <div class="gm-writing" aria-live="polite"></div><div id="latest"><?= $form('send') ?></div>

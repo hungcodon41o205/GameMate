@@ -273,3 +273,6 @@
  .elgg-page .sp-room .sp-log{flex:1 1 auto;min-height:150px;height:auto}
  .elgg-page .sp-layout>aside{max-height:calc(100dvh - 112px);overflow:auto;box-sizing:border-box}
 }
+
+.gm-group-options{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.gm-group-options .lib-links{flex-wrap:wrap}
