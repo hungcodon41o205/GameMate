@@ -13,9 +13,7 @@ if (in_array($op,['start','answer'],true) && (strlen($sdp)>24000 ||
     return ['state'=>'invalid'];
 }
 if ($sdp!=='') $sdp=rtrim($sdp)."\r\n";
-$db->beginTransaction();
-try {
-    $result=(function() use ($db,$op,$uid,$peer,$table,$id,$now,$start,$sdp,$closed) {
+return $db->transactional(function() use ($db,$op,$uid,$peer,$table,$id,$now,$start,$sdp,$closed) {
     if ($start) {
         if (!$peer || $peer===$uid) return $closed;
         // Serialize concurrent offers for either player, including crossed calls.
@@ -50,6 +48,7 @@ try {
         $db->update($table,['answer'=>$sdp,'offer'=>'','expires'=>$now+30],['id'=>$id]);
     } elseif ($op!=='poll') return $closed;
     if ($row['answer']!==null) {
+        if (!$incoming && get_input('linked') && $row['answer']!=='') $db->update($table,['answer'=>''],['id'=>$id]);
         $side=$incoming?'seen_b':'seen_a';
         if ($row[$incoming?'seen_a':'seen_b']<$now-25 && $row['expires']<$now+6) {
             $db->delete($table,['id'=>$id]);return $closed;
@@ -58,10 +57,5 @@ try {
         if ($row[$incoming?'seen_a':'seen_b']>$now-17) $db->update($table,['expires'=>$now+30],['id'=>$id]);
         return ['state'=>'active','answer'=>!$incoming && !get_input('linked')?$row['answer']:null];
     }
-    return $person+['state'=>'ring','offer'=>$incoming?$row['offer']:null];
-    })();
-    $db->commit();
-    return $result;
-} catch (\Throwable $e) {
-    $db->rollBack();throw $e;
-}
+    return $person+['state'=>'ring','offer'=>$incoming&&!get_input('received')?$row['offer']:null];
+});

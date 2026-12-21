@@ -1,3 +1,4 @@
+import elgg from 'elgg';
 import Ajax from 'elgg/Ajax';
 
 const ajax=new Ajax(false), dial=document.querySelector('#gm-call');
@@ -10,12 +11,14 @@ document.body.append(panel);
 const get=s=>panel.querySelector(s),audio=get('audio'),stop=get('.stop'),pick=get('.pick'),mute=get('.mute'),play=get('.play');
 const status=text=>get('p').textContent=text;
 async function signal(voice,c,sdp=''){
- const res=await ajax.action('gamemate/live',{data:{voice,call:c.id||'',peer:c.peer||0,sdp,linked:c.linked?1:0}});
+ const res=await ajax.action('gamemate/live',{data:{voice,call:c.id||'',peer:c.peer||0,sdp,linked:c.linked?1:0,received:c.offer?1:0}});
  return res.value??res;
 }
 function open(c,name,avatar,text){
  current=c;
- get('img').src=avatar;
+ const image=get('img');
+ image.alt=name;
+ image.src=avatar;
  get('h2').textContent=name;
  status(text);
  pick.hidden=!c.incoming;mute.hidden=play.hidden=true;
@@ -24,6 +27,7 @@ function open(c,name,avatar,text){
 }
 function finish(c,text,send=true){
  if(!c||current!==c)return;
+ clearTimeout(c.reconnect);
  current=null;
  clearInterval(c.tick);clearTimeout(c.poll);clearTimeout(c.limit);
  c.stream?.getTracks().forEach(t=>t.stop());
@@ -42,10 +46,9 @@ window.addEventListener('pagehide',()=>{
  if(!c)return;
  if(c.id){
   const data=new FormData();
-  const token=document.querySelector('input[name=__elgg_token]'),ts=document.querySelector('input[name=__elgg_ts]');
-  if(token&&ts){data.set('__elgg_token',token.value);data.set('__elgg_ts',ts.value)}
-  for(const [k,v] of Object.entries({voice:'end',call:c.id,}))data.set(k,v);
+  for(const [k,v] of Object.entries({...elgg.security.token,voice:'end',call:c.id}))data.set(k,v);
   navigator.sendBeacon(new URL('/action/gamemate/live',location.origin),data);
+
  }
  finish(c,'Đã kết thúc',false);
 });
@@ -74,7 +77,7 @@ async function prepare(c){
  pc.onconnectionstatechange=()=>{
   if(c!==current)return;
   if(pc.connectionState==='connected'){
-   clearTimeout(c.limit);
+   clearTimeout(c.limit);clearTimeout(c.reconnect);
    c.since??=Date.now();
    stop.textContent='Kết thúc';
    const clock=()=>{
@@ -83,7 +86,7 @@ async function prepare(c){
    };
    clock();clearInterval(c.tick);c.tick=setInterval(clock,1000);
   }else if(pc.connectionState==='failed')finish(c,'Không kết nối được âm thanh. Hãy thử mạng khác.');
-  else if(pc.connectionState==='disconnected'){clearInterval(c.tick);status('Đang kết nối lại…')}
+  else if(pc.connectionState==='disconnected'){clearInterval(c.tick);status('Đang kết nối lại…');clearTimeout(c.reconnect);c.reconnect=setTimeout(()=>finish(c,'Mất kết nối âm thanh'),15000)}
  };
  for(const track of stream.getTracks()){
   pc.addTrack(track,stream);
@@ -104,6 +107,7 @@ async function prepare(c){
   finish(c,({busy:'Máy bận',forbidden:'Chỉ gọi được bạn bè',taken:'Đã nghe trên thiết bị khác'})[r.state]||'Cuộc gọi không còn khả dụng',false);return;
  }
  c.linked=c.incoming;
+ if(c.since)return;
  status(c.incoming?'Đang kết nối…':'Đang đổ chuông…');
  if(!c.incoming)watch(c);
 }
@@ -137,7 +141,7 @@ document.addEventListener('gm-ring',async e=>{
  try{
   const c={id:e.detail,incoming:true};
   const r=await signal('poll',c);
-  if(current||!r.offer)return;
+  if(current||!r.offer||document.hidden)return;
   c.offer=r.offer;
   open(c,r.name,r.avatar,'Cuộc gọi đến…');
   c.limit=setTimeout(()=>finish(c,'Cuộc gọi nhỡ'),45000);
