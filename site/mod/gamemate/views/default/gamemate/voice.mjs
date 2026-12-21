@@ -127,6 +127,16 @@ async function watch(c){
  }catch(e){if((c.errors=(c.errors||0)+1)>=3)return finish(c,'Mất kết nối máy chủ')}
  if(current===c)c.poll=setTimeout(()=>watch(c),c.linked?3000:1300);
 }
+const info=document.querySelector('#gm-call-info');
+if(info)info.onclick=()=>{
+ const hint=document.createElement('dialog');
+ hint.id='gm-call-hint';
+ hint.innerHTML='<h2>Kết bạn để gọi thoại</h2><p>Hai bạn có thể gọi cho nhau sau khi lời mời kết bạn được chấp nhận.</p><button type="button">Đóng</button><a>Xem kết bạn</a>';
+ hint.querySelector('a').href=info.dataset.url;
+ hint.querySelector('button').onclick=()=>hint.close();
+ hint.onclose=()=>hint.remove();
+ document.body.append(hint);hint.showModal();
+};
 if(dial)dial.onclick=()=>{
  if(current)return;
  const c={peer:dial.closest('[data-peer-id]').dataset.peerId};

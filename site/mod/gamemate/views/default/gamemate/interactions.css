@@ -157,8 +157,8 @@
  }
 }
 
-.elgg-page .social-chat .dm-person:has(#gm-call){flex-wrap:nowrap}
-.elgg-page .dm-person #gm-call{display:grid;place-items:center;border:0;color:#5ee8ff;background:#20354a;border-radius:50%;padding:0;width:38px;height:38px;flex:none;font-size:16px;cursor:pointer}
+.elgg-page .social-chat .dm-person:has(#gm-call,#gm-call-info){flex-wrap:nowrap}
+.elgg-page .dm-person :is(#gm-call,#gm-call-info){display:grid;place-items:center;border:0;color:#5ee8ff;background:#20354a;border-radius:50%;padding:0;width:38px;height:38px;flex:none;font-size:16px;cursor:pointer}
 #gm-voice{box-sizing:border-box;margin:auto;width:min(370px,92vw);max-height:92dvh;padding:30px 16px 24px;text-align:center;color:#f4f8ff;border:1px solid #34516e;border-radius:24px;background:radial-gradient(ellipse at top,#213d5c,#101a2b 70%);box-shadow:0 24px 90px #0009}
 #gm-voice::backdrop{background:#050a15c9;backdrop-filter:blur(5px)}
 #gm-voice .voice-label{font:700 11px system-ui;letter-spacing:2px;color:#7feaff}
@@ -185,3 +185,11 @@
  .elgg-page .nx-header:has(>a[href$="/login"]) .nx-logo span{display:none}
  .elgg-page .nx-header:has(>a[href$="/login"]) .nx-logo svg{width:32px}
 }
+
+.elgg-page .dm-person #gm-call-info{color:#b5c4d7;background:#222d40}
+#gm-call-hint{box-sizing:border-box;margin:auto;width:min(340px,92vw);background:#172338;color:#cbd8ed;padding:22px;border:1px solid #334964;border-radius:18px;text-align:center}
+#gm-call-hint::backdrop{background:#070c18bf}
+#gm-call-hint h2{font-size:19px;color:white}
+#gm-call-hint p{font-size:15px;margin:12px 0 18px}
+#gm-call-hint :is(a,button){display:inline-block;padding:11px 15px;border-radius:20px;background:#263954;color:white;font:600 14px system-ui;border:0;cursor:pointer}
+#gm-call-hint a{margin-left:8px;background:#51e4ee;color:#0d1a28}

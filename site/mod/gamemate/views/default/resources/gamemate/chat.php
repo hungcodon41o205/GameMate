@@ -54,8 +54,10 @@ ob_start();
  <header class="dm-person">
  <a class="gm-back" aria-label="Danh sách trò chuyện" href="?list=1"><?= elgg_view_icon('arrow-left') ?></a>
  <a class="dm-identity" href="<?= $esc($user->getURL()) ?>"><img class="nx-avatar" src="<?= $esc($user->getIconURL('small')) ?>" alt=""><span><strong><?= $name($peer) ?></strong><i class="gm-dot" data-label data-online="<?= $peer ?>">Đang kiểm tra…</i></span></a>
- <?php if (\GameMate\Friends::status(elgg_get_logged_in_user_entity(),$user)==='friends'): ?>
+ <?php $friendState=\GameMate\Friends::status(elgg_get_logged_in_user_entity(),$user); if ($friendState==='friends'): ?>
  <button type="button" id="gm-call" aria-label="Gọi thoại" title="Gọi thoại"><?= elgg_view_icon('phone') ?></button>
+ <?php else: ?>
+ <button type="button" id="gm-call-info" aria-label="Kết bạn để gọi thoại" title="Kết bạn để gọi thoại" data-url="<?= $esc(elgg_generate_url('gamemate:friends',['tab'=>$friendState,'q'=>$user->username])) ?>"><?= elgg_view_icon('phone') ?></button>
  <?php endif ?>
  <button type="button" aria-label="Công cụ trò chuyện" aria-expanded="false" aria-controls="dm-tools" id="dm-options"><?= elgg_view_icon('ellipsis-h') ?></button>
  </header>
