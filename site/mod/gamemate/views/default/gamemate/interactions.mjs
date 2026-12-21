@@ -5,6 +5,7 @@ const button=(name,text,title=text)=>{
  const b=document.createElement('button');
  b.type='button'; b.className=name; b.textContent=text;
  const glyphs={
+   'gx-choose':'M6 9l6 6 6-6',
    'gx-comment':'M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-.8L3 21l1.4-5A9 9 0 1 1 21 11Z',
    'gx-forward':'m13 4 9 8-9 8v-5c-5 0-8 1-11 5 1-8 4-11 11-11Z',
    'gx-copy':'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
@@ -13,7 +14,11 @@ const button=(name,text,title=text)=>{
  if(glyphs[name] && (name!=='gx-like'||text==='Thích')){
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
-   const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',glyphs[name]);svg.append(path);b.prepend(svg);
+   const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',glyphs[name]);svg.append(path);
+   if(text && ['gx-comment','gx-forward'].includes(name)){
+     const label=document.createElement('span');label.textContent=text;b.replaceChildren(label);
+   }
+   b.prepend(svg);
  }
  b.title=title; b.setAttribute('aria-label',title);
  return b;
@@ -65,12 +70,17 @@ tray.onpointerenter=()=>clearTimeout(leave);
 tray.onpointerleave=e=>{if(e.pointerType==='mouse')later()};
 document.addEventListener('pointerdown',e=>{
  if(!tray.contains(e.target) && !anchor?.contains(e.target))close();
- for(const menu of all(document,'.gm-msg-tools[open],.gx-more[open],.gx-people[open]')){
+ for(const menu of all(document,'.gm-msg-tools[open],.gx-more[open],.gx-people[open],.gm-contact-menu[open]')){
    if(!menu.contains(e.target))menu.open=false;
  }
 },true);
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){const old=anchor;close();old?.focus({preventScroll:true})}
+ if(e.key!=='Escape')return;
+ if(anchor){const old=anchor;close();old.focus({preventScroll:true});return}
+ for(const menu of all(document,'.gx-more[open],.gm-contact-menu[open],.gx-people[open]')){
+   menu.open=false;
+   one(menu,':scope>summary')?.focus({preventScroll:true});
+ }
 });
 window.addEventListener('resize',close);
 document.addEventListener('scroll',e=>{if(!tray.contains(e.target))close()},true);
@@ -162,9 +172,15 @@ function decorate(row){
  const like=button('gx-like',selected?selected.textContent.trim().split(/\s|\d/u)[0]+' Đã thả':'Thích',selected?'Gỡ cảm xúc':'Thích');
  like.setAttribute('aria-pressed',String(!!selected));
  like.onclick=()=>{close();(selected||choices[0]).click()};
- const more=button('gx-choose','⌄','Chọn cảm xúc');
+ const more=button('gx-choose','','Chọn cảm xúc');
  more.onclick=()=>show(more,choices);
  const strip=document.createElement('div'); strip.className='gx-strip';
+ strip.setAttribute('role','group');strip.setAttribute('aria-label','Tương tác');
+ const caption=document.createElement('span');
+ caption.textContent=selected?'Đã thả':'Thích';
+ if(selected)like.textContent=selected.textContent.trim().split(/\s|\d/u)[0];
+ else like.lastChild.remove();
+ like.append(caption);
  const pair=document.createElement('div'); pair.className='gx-pair';pair.append(like,more);
  hoverPicker(pair,()=>choices);
  strip.append(pair);
@@ -179,6 +195,8 @@ function decorate(row){
    };
    const comments=one(wall?row.closest('.social-entry'):row.parentElement,'.gm-comments');
    if(comments){
+     const syncComment=()=>comment.setAttribute('aria-expanded',String(comments.open));
+     comments.addEventListener('toggle',syncComment);syncComment();
      strip.append(comment);
      const summary=one(comments,'summary');
      if(summary?.textContent.trim()==='Bình luận')summary.classList.add('gx-empty');
@@ -192,7 +210,7 @@ function decorate(row){
    if(original){
      const menu=document.createElement('details');menu.className='gx-more';
      const summary=document.createElement('summary');
-     summary.textContent='•••';summary.setAttribute('aria-label',wall?'Lưu và theo dõi':'Đăng lại lên bảng tin');
+     summary.textContent='•••';summary.title=wall?'Tùy chọn bài viết':'Đăng lại';summary.setAttribute('aria-label',wall?'Lưu và theo dõi':'Đăng lại lên bảng tin');
      menu.append(summary,original);strip.append(menu);
      if(!wall)one(original,'summary').textContent='Đăng lại lên bảng tin';
    }
@@ -266,3 +284,18 @@ new MutationObserver(changes=>{
  }
  if(anchor && !anchor.isConnected)close();
 }).observe(document.body,{childList:true,subtree:true});
+
+// Place short action menus inside the visible area above the phone dock.
+document.addEventListener('toggle',e=>{
+ const menu=e.target;
+ if(!menu.open || !menu.matches('.gm-contact-menu,.gx-more'))return;
+ const content=one(menu,':scope>.gm-contact-options,:scope>.wm-tools,:scope>details');
+ if(!content)return;
+ content.style.removeProperty('translate');
+ menu.classList.remove('gm-flip');
+ const box=content.getBoundingClientRect(), trigger=menu.getBoundingClientRect();
+ const bottom=innerHeight-(one(document,'.gm-dock')?.offsetHeight||0)-10;
+ if(box.bottom>bottom && trigger.top>box.height+12)menu.classList.add('gm-flip');
+ const r=content.getBoundingClientRect();
+ content.style.translate=Math.round(Math.max(8-r.left,Math.min(0,innerWidth-r.right-8)))+'px 0';
+},true);

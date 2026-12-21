@@ -3,6 +3,7 @@ elgg_require_css('gamemate/preferences');
 elgg_require_css('gamemate/notifications');
 elgg_require_css('gamemate/mobile');
 elgg_require_css('gamemate/interactions');
+elgg_require_css('gamemate/controls');
 elgg_import_esm('gamemate/interactions');
 $u = elgg_get_logged_in_user_entity();
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);

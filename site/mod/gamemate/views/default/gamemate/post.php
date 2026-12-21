@@ -27,11 +27,11 @@ $owner = $p->getOwnerEntity(); $left = GameMate\Team::remaining($p);
   <strong><?= $p->gm_state==='cancelled' ? 'Đã hủy buổi chơi' : ($p->active() ? ($left ? elgg_echo('lfg:needed', [$left]) : elgg_echo('team:full')) : elgg_echo($p->gm_state === 'closed' ? 'lfg:closed' : 'lfg:expired')) ?></strong>
   <?php if ($owner): ?><a href="<?= $esc($owner->getURL()) ?>"><img class="nx-avatar" src="<?= $esc($owner->getIconURL('tiny')) ?>" alt=""> <?= $esc($owner->getDisplayName()) ?></a><?php endif ?>
  </div>
- <div class="lfg-actions">
-  <?php if (GameMate\Lobby::allowed($p)): ?><a class="nx-cta" href="<?= elgg_generate_url('gamemate:lobby',['guid'=>$p->guid]) ?>">Phòng chờ →</a><?php endif ?>
-  <?php if (!$detail): ?><a class="nx-cta" href="<?= $p->link() ?>"><?= elgg_echo($p->mine() ? 'team:manage' : 'lfg:detail') ?> →</a>
-  <?php else: ?><a href="<?= elgg_generate_url('gamemate:find') ?>">← <?= elgg_echo('gamemate:find') ?></a><?php endif ?>
-  <?php if ($p->mine() && $p->active()): ?><a href="<?= elgg_generate_url('gamemate:edit', ['guid' => $p->guid]) ?>"><?= elgg_echo('lfg:edit') ?></a><?php endif ?>
+ <div class="lfg-actions gm-card-actions">
+  <?php if (GameMate\Lobby::allowed($p)): ?><a class="nx-cta" href="<?= elgg_generate_url('gamemate:lobby',['guid'=>$p->guid]) ?>"><?= elgg_view_icon('gamepad') ?> Phòng chờ</a><?php endif ?>
+  <?php if (!$detail): ?><a class="nx-cta" href="<?= $p->link() ?>"><?= elgg_echo($p->mine() ? 'team:manage' : 'lfg:detail') ?></a>
+  <?php else: ?><a href="<?= elgg_generate_url('gamemate:find') ?>"><?= elgg_view_icon('arrow-left') ?> Tìm đội</a><?php endif ?>
+  <?php if ($p->mine() && $p->active()): ?><a class="gm-edit-action" aria-label="Sửa tin" title="Sửa tin" href="<?= elgg_generate_url('gamemate:edit', ['guid' => $p->guid]) ?>"><?= elgg_view_icon('pencil-alt') ?><span><?= elgg_echo('lfg:edit') ?></span></a><?php endif ?>
  </div>
 </article>
 

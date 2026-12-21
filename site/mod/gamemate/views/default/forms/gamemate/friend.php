@@ -13,9 +13,9 @@
 <button type="submit" class="nx-cta" name="op" value="accept">Chấp nhận</button>
 <button type="submit" name="op" value="decline">Từ chối</button>
 <?php elseif ($state==='discover'): ?>
-<button type="submit" name="op" value="invite" class="nx-cta">＋ Kết bạn</button>
+<button type="submit" name="op" value="invite" class="nx-cta"><?= elgg_view_icon('user-plus') ?> Kết bạn</button>
 <?php endif ?>
-<details><summary aria-label="Quản lý liên hệ">•••</summary>
-<?php if ($state==='friends'): ?><button type="submit" name="op" value="remove">Hủy kết bạn</button><?php endif ?>
-<button type="submit" name="op" value="block">Chặn liên hệ</button></details>
+<details class="gm-contact-menu"><summary aria-label="Quản lý liên hệ" title="Quản lý liên hệ"><?= elgg_view_icon('ellipsis-h') ?></summary><div class="gm-contact-options">
+<?php if ($state==='friends'): ?><button type="submit" name="op" value="remove"><?= elgg_view_icon('user-minus') ?> Hủy kết bạn</button><?php endif ?>
+<button type="submit" name="op" value="block"><?= elgg_view_icon('ban') ?> Chặn liên hệ</button></div></details>
 <?php endif ?>

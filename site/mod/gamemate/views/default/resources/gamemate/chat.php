@@ -63,8 +63,8 @@ ob_start();
  </header>
  <div id="dm-tools" class="gm-room-tools" hidden>
  <span class="pf-note" hidden data-activity="<?= $peer ?>"></span>
- <a class="arc-link" href="<?= elgg_normalize_url('messages/inbox/'.elgg_get_logged_in_user_entity()->username) ?>">Hộp thư</a>
- <a class="arc-link" href="<?= GameMate\Forum::link('dm',$peer) ?>">Bình chọn</a><?= elgg_view('gamemate/silence',['scope'=>'dm','room'=>$peer]) ?><a class="arc-link" href="<?= htmlspecialchars(GameMate\Archive::link('dm',$peer)) ?>">Tìm tin</a><details><summary>Đặt biệt danh riêng</summary><?= Social::form('alias',['target'=>$peer],'Lưu','Để trống để xóa biệt danh',32) ?></details>
+ <a class="arc-link" href="<?= elgg_normalize_url('messages/inbox/'.elgg_get_logged_in_user_entity()->username) ?>"><?= elgg_view_icon('inbox') ?> Hộp thư</a>
+ <a class="arc-link" href="<?= GameMate\Forum::link('dm',$peer) ?>"><?= elgg_view_icon('chart-bar') ?> Bình chọn</a><?= elgg_view('gamemate/silence',['scope'=>'dm','room'=>$peer]) ?><a class="arc-link" href="<?= htmlspecialchars(GameMate\Archive::link('dm',$peer)) ?>"><?= elgg_view_icon('search') ?> Tìm tin</a><details><summary>Đặt biệt danh riêng</summary><?= Social::form('alias',['target'=>$peer],'Lưu','Để trống để xóa biệt danh',32) ?></details>
  </div>
  <?php foreach ($threads[$peer]??[] as $pinned): if ($pinned->gm_pin): ?><a class="gm-bookmark" href="#msg-<?= $pinned->guid ?>">📌 <?= $esc(elgg_get_excerpt(strip_tags($pinned->description),55)) ?></a><?php break; endif; endforeach ?>
  <div class="chat-history"  aria-live="polite" data-empty="Chưa có tin nhắn. Gửi lời chào đến <?= $name($peer) ?>!">

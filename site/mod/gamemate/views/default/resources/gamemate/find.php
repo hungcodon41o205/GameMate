@@ -39,7 +39,7 @@ ob_start();
  <div class="lfg-actions nx-quick">
   <h1><?= elgg_echo('gamemate:find') ?></h1>
   <a class="elgg-button elgg-button-action" href="<?= elgg_generate_url('gamemate:teams') ?>"><?= elgg_echo('team:mine') ?></a>
-  <a class="elgg-button elgg-button-submit" href="<?= elgg_generate_url('gamemate:add', ['game' => $f['game']]) ?>">＋ <?= elgg_echo('lfg:add') ?></a>
+  <a class="elgg-button elgg-button-submit" href="<?= elgg_generate_url('gamemate:add', ['game' => $f['game']]) ?>"><?= elgg_view_icon('plus') ?> Đăng tin</a>
  </div>
  <form class="lfg-form" action="<?= $url ?>" method="get">
   <div class="lfg-grid">
