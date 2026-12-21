@@ -156,3 +156,18 @@
    flex:0 1 auto;min-width:0;width:fit-content;margin:0
  }
 }
+
+.elgg-page .social-chat .dm-person:has(#gm-call){flex-wrap:nowrap}
+.elgg-page .dm-person #gm-call{display:grid;place-items:center;border:0;color:#5ee8ff;background:#20354a;border-radius:50%;padding:0;width:38px;height:38px;flex:none;font-size:16px;cursor:pointer}
+#gm-voice{box-sizing:border-box;margin:auto;width:min(370px,92vw);max-height:92dvh;padding:30px 16px 24px;text-align:center;color:#f4f8ff;border:1px solid #34516e;border-radius:24px;background:radial-gradient(ellipse at top,#213d5c,#101a2b 70%);box-shadow:0 24px 90px #0009}
+#gm-voice::backdrop{background:#050a15c9;backdrop-filter:blur(5px)}
+#gm-voice .voice-label{font:700 11px system-ui;letter-spacing:2px;color:#7feaff}
+#gm-voice img{display:block;margin:34px auto 22px;border-radius:50%;object-fit:cover;width:88px;height:88px;border:2px solid #63ecff;box-shadow:0 0 0 9px #64efff16,0 0 0 19px #64efff09}
+#gm-voice h2{font:700 23px system-ui;margin:10px 0;color:white;overflow-wrap:anywhere}
+#gm-voice p{font:15px system-ui;color:#bfd2e6;margin:8px 0 32px}
+#gm-voice .voice-buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#gm-voice button{background:#30435c;border:none;border-radius:26px;min-height:46px;padding:0 18px;color:#fff;font:600 14px system-ui;cursor:pointer}
+#gm-voice button[hidden]{display:none}
+#gm-voice .pick{background:#34e4ae;color:#072b29}
+#gm-voice .stop{background:#d32d52}
+#gm-voice .mute[aria-pressed=true]{background:#ffe4a7;color:#442000}

@@ -104,6 +104,14 @@ $conn->executeStatement("CREATE TABLE IF NOT EXISTS $reactions (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
 $conn->executeStatement("ALTER TABLE $alerts ADD COLUMN IF NOT EXISTS context_id BIGINT UNSIGNED NOT NULL DEFAULT 0");
+$voiceTable=$db->prefix.'gm_voice';
+$conn->executeStatement("CREATE TABLE IF NOT EXISTS $voiceTable (
+ id CHAR(32) PRIMARY KEY, caller BIGINT UNSIGNED NOT NULL, callee BIGINT UNSIGNED NOT NULL,
+ offer TEXT NOT NULL, answer TEXT NULL, expires BIGINT NOT NULL,
+ seen_a BIGINT NOT NULL DEFAULT 0,seen_b BIGINT NOT NULL DEFAULT 0,
+ INDEX(caller),INDEX(callee),INDEX(expires)
+) ENGINE=InnoDB");
+
 $presence=$db->prefix.'gm_presence';
 $conn->executeStatement("CREATE TABLE IF NOT EXISTS $presence (
  player $type PRIMARY KEY, active BIGINT NOT NULL, typing VARCHAR(48) NOT NULL DEFAULT '', until_time BIGINT NOT NULL DEFAULT 0,

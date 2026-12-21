@@ -9,7 +9,7 @@ $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $hub = fn($tab)=>elgg_generate_url('gamemate:hub',['tab'=>$tab]);
 $esc = fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES,'UTF-8');
 elgg_import_esm('gamemate/nav');
-if ($u) elgg_import_esm('gamemate/live');
+if ($u) {elgg_import_esm('gamemate/voice');elgg_import_esm('gamemate/live');}
 elgg_import_esm('gamemate/pulse');
 ?>
 <div class="nx-header">

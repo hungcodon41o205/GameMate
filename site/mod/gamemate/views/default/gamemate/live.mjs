@@ -17,6 +17,7 @@ async function sync(){
     try{
         const res=await ajax.action('gamemate/live',{data:{circle:circle?.dataset.group||0,stamp:circle?.dataset.stamp||'',cursor:circle?.dataset.last||0,last:room?.dataset.last||0,lobby:room?.dataset.lobby||0,peer,clan,channel:pane?.dataset.channel||'all',ids:badges.map(e=>e.dataset.online).join(','),typing:Date.now()<until?1:0}});
         const data=res.value??res;
+        if(data.ring) document.dispatchEvent(new CustomEvent('gm-ring',{detail:data.ring}));
         if(circle && data.group){
             if(data.group.denied){location.replace(location.pathname);return;}
             const bottom=timeline.scrollHeight-timeline.scrollTop-timeline.clientHeight<50;
@@ -122,4 +123,4 @@ if(chat){
 }
 document.addEventListener('visibilitychange',sync);
 sync();
-setInterval(sync,pane||room||circle?3000:15000);
+setInterval(sync,pane||room||circle?3000:7000);

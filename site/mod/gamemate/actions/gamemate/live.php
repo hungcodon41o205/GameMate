@@ -4,6 +4,11 @@ $db=Hub::db();
 $table=Hub::table('presence');
 $uid=elgg_get_logged_in_user_guid();
 $peer=(int)get_input('peer');
+if (get_input('voice')) {
+    return elgg_ok_response(require __DIR__.'/voice-handler.php');
+}
+if (random_int(1,100)===1) $db->executeStatement('DELETE FROM '.Hub::table('voice').' WHERE expires<=?',[time()]);
+$ring=$db->fetchOne('SELECT id FROM '.Hub::table('voice').' WHERE callee=? AND answer IS NULL AND expires>? LIMIT 1',[$uid,time()]);
 $clan=(int)get_input('clan');
 $tier=GameMate\Recruitment::input('channel')?:'all';
 if ($clan && !isset(GameMate\Social::channels($clan,$uid)[$tier])) return elgg_error_response('Không có quyền.');
@@ -53,4 +58,4 @@ if ($circle=(int)get_input('circle')) {
         }
     }
 }
-return elgg_ok_response(['presence'=>$presence,'group'=>$group,'tactic'=>$tactic??null,'chat'=>$chat??null,'version'=>$version,'online'=>$online,'typing'=>$names,'unread'=>Hub::unread()]);
+return elgg_ok_response(['ring'=>$ring?:null,'presence'=>$presence,'group'=>$group,'tactic'=>$tactic??null,'chat'=>$chat??null,'version'=>$version,'online'=>$online,'typing'=>$names,'unread'=>Hub::unread()]);
