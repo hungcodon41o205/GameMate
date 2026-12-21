@@ -13,6 +13,21 @@ import java.net.URI;
 public class MainActivity extends Activity {
     private static final String LOCAL="http://127.0.0.1:8087";
     private static final String DEFAULT_SERVER="";
+    private PermissionRequest pendingMic;
+    private boolean trusted(PermissionRequest req) {
+        return web != null && "https://gamematevn.alwaysdata.net".equals(origin)
+            && origin.equals(normalize(req.getOrigin().toString()))
+            && web.getUrl()!=null && web.getUrl().startsWith(origin+"/");
+    }
+    @Override public void onRequestPermissionsResult(int code,String[] perms,int[] results){
+        super.onRequestPermissionsResult(code,perms,results);
+        if(code!=74 || pendingMic==null)return;
+        PermissionRequest req=pendingMic;
+        pendingMic=null;
+        if(results.length==1 && results[0]==android.content.pm.PackageManager.PERMISSION_GRANTED && trusted(req))
+            req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+        else req.deny();
+    }
     private WebView web;
     private LinearLayout root;
     private TextView status;
@@ -91,6 +106,19 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebChromeClient(new WebChromeClient(){
+            @Override public void onPermissionRequest(PermissionRequest req){
+                if(!trusted(req) || pendingMic!=null || req.getResources().length!=1 ||
+                   !PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(req.getResources()[0])){req.deny();return;}
+                if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED)
+                    req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                else {
+                    pendingMic=req;
+                    requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},74);
+                }
+            }
+            @Override public void onPermissionRequestCanceled(PermissionRequest req){
+                if(pendingMic==req)pendingMic=null;
+            }
             @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams p){
                 if(picker!=null)picker.onReceiveValue(null);
                 picker=cb;
@@ -123,6 +151,8 @@ public class MainActivity extends Activity {
         status.setOnLongClickListener(v->{configure();return true;});
         status.setVisibility(View.GONE);
         root.addView(status);
+        // Only the WebView is visible during normal use.
+        getWindow().setTitle("");
         setContentView(root);
         String initial=normalize(getPreferences(MODE_PRIVATE).getString("origin",DEFAULT_SERVER));
         if(initial==null){
