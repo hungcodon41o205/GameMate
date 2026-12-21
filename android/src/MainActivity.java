@@ -15,7 +15,6 @@ public class MainActivity extends Activity {
     private static final String DEFAULT_SERVER="";
     private WebView web;
     private LinearLayout root;
-    private ProgressBar progress;
     private TextView status;
     private String origin;
     private ValueCallback<Uri[]> picker;
@@ -92,10 +91,6 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebChromeClient(new WebChromeClient(){
-            @Override public void onProgressChanged(WebView v,int n){
-                progress.setProgress(n);
-                progress.setVisibility(n<100?View.VISIBLE:View.GONE);
-            }
             @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams p){
                 if(picker!=null)picker.onReceiveValue(null);
                 picker=cb;
@@ -120,20 +115,19 @@ public class MainActivity extends Activity {
                 i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());
             return i;
         });
-        progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
-        root.addView(progress,new LinearLayout.LayoutParams(-1,dp(3)));
         status=new TextView(this);
         status.setTextSize(17);
         status.setTextColor(Color.WHITE);
         status.setPadding(dp(22),dp(36),dp(22),dp(20));
         status.setOnClickListener(v->{if(origin==null)configure();else connect(origin);});
         status.setOnLongClickListener(v->{configure();return true;});
+        status.setVisibility(View.GONE);
         root.addView(status);
         setContentView(root);
         String initial=normalize(getPreferences(MODE_PRIVATE).getString("origin",DEFAULT_SERVER));
         if(initial==null){
-            progress.setVisibility(View.GONE);
-            status.setText("Chọn Máy chủ để kết nối với GameMate.");
+            status.setVisibility(View.VISIBLE);
+            status.setText("Chạm để thiết lập kết nối.");
             configure();
         } else connect(initial);
     }
