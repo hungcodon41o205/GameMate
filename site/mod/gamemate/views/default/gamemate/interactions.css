@@ -171,3 +171,17 @@
 #gm-voice .pick{background:#34e4ae;color:#072b29}
 #gm-voice .stop{background:#d32d52}
 #gm-voice .mute[aria-pressed=true]{background:#ffe4a7;color:#442000}
+
+@media(max-width:560px){
+ .elgg-page .nx-header:has(>a[href$="/login"]){padding-inline:10px;gap:9px}
+ .elgg-page .nx-header:has(>a[href$="/login"])>a{white-space:nowrap;flex:none}
+ .elgg-page .nx-header:has(>a[href$="/login"]) .nx-logo{margin-right:auto;gap:4px}
+ .elgg-page .nx-header:has(>a[href$="/login"]) .nx-logo svg{width:25px}
+ .elgg-page .nx-header:has(>a[href$="/login"]) .nx-logo span{font-size:13px;letter-spacing:0}
+ .elgg-page .nx-header:has(>a[href$="/login"]) .nx-cta{padding:9px}
+ .elgg-page .nx-header:has(>a[href$="/login"])>a[href$="/login"],.elgg-page .nx-header:has(>a[href$="/login"]) .nx-cta{font-size:12px}
+}
+@media(max-width:360px){
+ .elgg-page .nx-header:has(>a[href$="/login"]) .nx-logo span{display:none}
+ .elgg-page .nx-header:has(>a[href$="/login"]) .nx-logo svg{width:32px}
+}
